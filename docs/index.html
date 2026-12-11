@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh"><head>
+<html lang="zh">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="60">
 <script>
 /* 主题:light(默认)/ dark / system,存在 localStorage 'vr-theme',整个网站共用 */
 (function () {
@@ -25,24 +25,569 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) { pref = e.newValue || 'light'; changed(); } });
 })();
 </script>
-<title>爆款雷达 · 还在加载</title>
+<title>CINDY REFERENCE DASHBOARD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light;--bg:#f5f6fa;--text:#151b26;--muted:#586276;--faint:#8a93a4;--ring:#dfe3ea}
-  :root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d13;--text:#e8e8ea;--muted:#9a9aa2;--faint:#6e6e78;--ring:#2a2f3a}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:var(--bg);color:var(--text);text-align:center;padding:24px;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid var(--ring);
-        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  h1{font-size:23px;margin:0 0 14px;font-weight:600}
-  p{margin:8px 0;color:var(--muted);font-size:15px;line-height:1.75}
-  .hint{margin-top:30px;font-size:13.5px;color:var(--faint)}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style></head><body><div>
-  <div class="spin"></div>
-  <h1>你的页面还在加载中,请稍等</h1>
-  <p>第一次大约需要 20-60 分钟。</p>
-  <p>这一页会自己刷新,你可以先去忙别的。</p>
-  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
-</div></body></html>
+  :root {
+    color-scheme: light;
+    --bg: #f5f6fa; --card: #ffffff; --card-hi: #f2f4f8; --border: #e1e5ed; --border-hi: #c8d0dd;
+    --text: #151b26; --muted: #586276; --faint: #8a93a4; --accent: #2563eb; --green: #11905a;
+    --orange: #c2690b; --pink: #d6336c; --red: #d92d2d; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #e0561f;
+    --header-bg: rgba(245,246,250,.88); --inset: #f5f6fa; --embed: #eceff5;
+    --shim-a: #eceff5; --shim-b: #f8f9fc; --scroll: #c8d0dd; --scroll-hi: #a9b3c3; --ghost: #b3bccb;
+    --cnt-bg: rgba(21,27,38,.06); --shadow: rgba(30,40,60,.13); --overlay: rgba(245,246,250,.92);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0d13; --card: #11151d; --card-hi: #151a24; --border: #1d2430; --border-hi: #2c3546;
+    --text: #e8ecf3; --muted: #8a94a6; --faint: #5b6577; --accent: #5ea1ff; --green: #3fd68f;
+    --orange: #f0a33f; --pink: #ff6b9d; --red: #ff5c5c; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #ff7a4d;
+    --header-bg: rgba(10,13,19,.86); --inset: #0c0f16; --embed: #080b10;
+    --shim-a: #0b0e15; --shim-b: #121826; --scroll: #232c3b; --scroll-hi: #2c3546; --ghost: #2c3546;
+    --cnt-bg: rgba(255,255,255,.06); --shadow: rgba(0,0,0,.45); --overlay: rgba(6,8,12,.88);
+  }
+  :root {
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --disp: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-color: var(--scroll) var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(94,161,255,.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hi); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .ic { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 13px 20px 12px; }
+  .hrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--fire1), var(--fire2));
+    box-shadow: 0 4px 16px rgba(255,92,80,.35); }
+  .mark .ic { width: 17px; height: 17px; color: #fff; }
+  h1 { font-family: var(--disp); font-size: 16.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; line-height: 1.15; }
+  h1 small { display: block; color: var(--faint); font-family: var(--font); font-weight: 400;
+    font-size: 10.5px; letter-spacing: 0; }
+
+  .search { position: relative; }
+  .search > .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); width: 13.5px; pointer-events: none; }
+  input#fSearch { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 13px; font-family: var(--font);
+    width: 200px; transition: border-color .18s, background .18s; }
+  input#fSearch:hover { border-color: var(--border-hi); }
+  input#fSearch:focus { border-color: var(--accent); outline: none; }
+  input#fSearch::placeholder { color: var(--faint); }
+
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+    display: inline-flex; align-items: center; gap: 6px; }
+  select:hover, .btn:hover { border-color: var(--border-hi); background: var(--card-hi); }
+  .btn:active { transform: scale(.97); }
+  .btn.on { border-color: var(--accent); color: var(--accent); background: rgba(94,161,255,.08); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; max-width: 1440px; margin: 12px auto 0; }
+  .trow { display: flex; align-items: flex-start; gap: 10px; max-width: 1440px; margin: 12px auto 0; }
+  .trow .tabs { flex: 1; margin: 0; }
+  .tab { display: inline-flex; align-items: center; gap: 7px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6.5px 14px;
+    font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, background .18s, color .18s, transform .18s; }
+  .tab:hover { border-color: var(--border-hi); color: var(--text); }
+  .tab .cnt { font-family: var(--disp); font-weight: 600; font-size: 11px;
+    background: var(--cnt-bg); padding: 1.5px 7.5px; border-radius: 99px;
+    font-variant-numeric: tabular-nums; }
+  .tab.on { color: var(--text);
+    background: linear-gradient(135deg, rgba(255,138,61,.15), rgba(255,77,109,.15));
+    border-color: rgba(255,120,90,.45); }
+  .tab.on .cnt { background: rgba(255,120,90,.25); }
+  body.dragging .tab.droppable { border-style: dashed; border-color: var(--accent); }
+  .tab.over { background: rgba(94,161,255,.22); color: var(--text); transform: scale(1.07); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 1440px; margin: 9px auto 0; align-items: center; }
+  .chips .lbl { font-size: 12px; color: var(--faint); margin-right: 2px; }
+  .chip2 { display: inline-flex; align-items: center; gap: 5.5px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4.5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, color .18s, background .18s;
+    font-variant-numeric: tabular-nums; }
+  .chip2 .ic { width: 12.5px; height: 12.5px; }
+  .chip2:hover { border-color: var(--border-hi); color: var(--text); }
+  .chip2.on { border-color: rgba(240,163,63,.6); color: var(--orange); background: rgba(240,163,63,.08); }
+
+  main { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+
+  .card { position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation: fadeUp .45s cubic-bezier(.2,.7,.3,1) both; }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi);
+    box-shadow: 0 12px 32px var(--shadow); }
+  .card.outlier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire1), var(--fire2)); z-index: 2; }
+  .card[draggable] { cursor: grab; }
+  .card.lifting { opacity: .45; }
+  .card.saved { border-color: var(--green); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .embed { position: relative; width: 100%; aspect-ratio: 4/5; background: var(--embed); }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .embed .ph { position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(110deg, var(--shim-a) 8%, var(--shim-b) 18%, var(--shim-a) 33%);
+    background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+  .embed .ph .ic { width: 30px; height: 30px; color: var(--ghost); stroke-width: 1.6; }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+
+  .meta { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .row1 { display: flex; align-items: center; gap: 7px; font-size: 13px; flex-wrap: wrap; }
+  .handle { color: var(--ghost); cursor: grab; display: inline-flex; }
+  .handle .ic { width: 13px; height: 13px; }
+  .who { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .who:hover { text-decoration: underline; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500;
+    padding: 2.5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge .ic { width: 10.5px; height: 10.5px; }
+  .badge.bnew { color: var(--pink); border-color: rgba(255,107,157,.45); background: rgba(255,107,157,.07); }
+  .badge.bhorse { color: var(--orange); border-color: rgba(240,163,63,.45); background: rgba(240,163,63,.07); }
+  .badge.bbait { color: var(--accent); border-color: rgba(94,161,255,.4); background: rgba(94,161,255,.07); }
+  .date { margin-left: auto; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .nums { display: flex; gap: 6px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; color: var(--muted); }
+  .num .ic { width: 11.5px; height: 11.5px; }
+  .num b { font-family: var(--disp); color: var(--text); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; }
+  .num.hot { border-color: rgba(255,122,77,.35); }
+  .num.hot .ic, .num.hot b { color: var(--hot); }
+  .num.x { border-color: rgba(240,163,63,.35); }
+  .num.x .ic, .num.x b { color: var(--orange); }
+  .num.er .ic, .num.er b { color: var(--green); }
+
+  .cap { color: var(--muted); font-size: 12.5px; line-height: 1.55; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .cap.open { -webkit-line-clamp: unset; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .ai { border-left: 2px solid var(--orange); background: rgba(240,163,63,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); }
+  .ai b { color: var(--orange); font-weight: 600; }
+  .mine { border-left: 2px solid var(--green); background: rgba(63,214,143,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .mine.open { -webkit-line-clamp: unset; }
+  .mine b { color: var(--green); font-weight: 600; }
+
+  .srow { display: flex; align-items: center; gap: 7px; }
+  .srow label { font-size: 12px; color: var(--faint); }
+  .status { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+  .status.s未处理 { color: var(--muted); }
+  .status.s拍摄中 { color: var(--orange); border-color: rgba(240,163,63,.5); }
+  .status.s已处理 { color: var(--green); border-color: rgba(63,214,143,.5); }
+  .status.s跳过 { color: var(--red); border-color: rgba(255,92,92,.5); }
+  .abtn { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    color: var(--muted); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-family: var(--font); cursor: pointer;
+    text-decoration: none; transition: color .18s, border-color .18s, transform .1s; }
+  .abtn .ic { width: 12px; height: 12px; }
+  .abtn:hover { color: var(--accent); border-color: rgba(94,161,255,.5); }
+  .abtn:active { transform: scale(.95); }
+
+  .more { text-align: center; margin: 28px 0 44px; }
+  .more button { background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 30px; font-size: 14px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s; }
+  .more button:hover { border-color: var(--border-hi); background: var(--card-hi); }
+
+  .empty { color: var(--faint); text-align: center; padding: 70px 0; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+  .empty .ic { width: 34px; height: 34px; stroke-width: 1.5; color: var(--ghost); }
+
+  footer { color: var(--faint); font-size: 11px; text-align: center; padding: 22px; }
+
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--card-hi); border: 1px solid var(--border-hi); border-radius: 11px;
+    padding: 11px 20px; font-size: 13px; display: none; z-index: 99; opacity: 0;
+    box-shadow: 0 12px 32px var(--shadow); transition: opacity .2s, transform .2s; }
+  #toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .theme { display: inline-flex; gap: 2px; padding: 3px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; }
+  .theme button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px;
+    border: 0; border-radius: 7px; background: transparent; color: var(--faint); cursor: pointer;
+    transition: color .18s, background .18s; }
+  .theme button:hover { color: var(--text); }
+  .theme button[aria-pressed="true"] { background: var(--card-hi); color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-hi); }
+  .theme .ic { width: 15px; height: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4Z"/><rect x="2" y="4" width="20" height="16" rx="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+</svg>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-flame"/></svg></div>
+      <h1>CINDY REFERENCE DASHBOARD<small id="updated"></small></h1>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+      <input id="fSearch" placeholder="搜文案 / hashtag / 账号"></div>
+    <select id="fTracker"><option value="">全部 Tracker</option></select>
+    <select id="fComp"><option value="">全部 Competitor</option></select>
+    <select id="fSort">
+      <option value="x">按 爆款倍数 (vs 自家平均)</option>
+      <option value="score">按 Viral Score</option>
+      <option value="er">按 Engagement Rate</option>
+      <option value="comments">按 Comments</option>
+      <option value="likes">按 Likes</option>
+      <option value="date">按 最新日期</option>
+    </select>
+    <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
+
+    <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
+  </div>
+  <div class="trow"><div class="tabs" id="tabs"></div>
+    <div class="theme" role="group" aria-label="主题">
+      <button type="button" data-t="light" title="浅色" aria-label="浅色"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button type="button" data-t="dark" title="深色" aria-label="深色"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button type="button" data-t="system" title="跟随系统" aria-label="跟随系统"><svg class="ic"><use href="#i-monitor"/></svg></button>
+    </div>
+  </div>
+  <div class="chips" id="presets"></div>
+  <div class="chips" id="trends"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
+  <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
+</main>
+<footer>数据来源 Supabase · 每周自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<div id="toast"></div>
+<script id="data" type="application/json">[{"id": "Df6p250j49V", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "There’s just something about the Thursday Bazaar at Plaza Mont Kiara. The food, the stalls, the familiar faces and the little buzz around the place.\n\nI think over the years, this bazaar has kind of created its own culture in Mont Kiara. It’s more than just a weekly market. It’s a place where neighbours meet, people catch up and familiar faces cross paths.\n\nEven had a lovely surprise this time when one of our subscribers named Henry came up to say hi! Also bumped into our partners from the lawyer’s office.", "transcript": "", "brk": "Hook类型: 场景共鸣/生活方式展示\n结构: 描述标志性地点日常(周四市集) → 升华至社区文化与人情味 → 互动彩蛋与熟人偶遇\n为什么火: 真实展现满家乐本地烟火气与松弛感的生活方式，引发居民共鸣并建立信任\n改编角度: 以Cindy在满家乐10年的视角拍周四Bazaar，带陪读家庭看这里的烟火气，评论区引导留「5」拿满家乐5房资料", "my": "在满家乐做地产10年，我发现大家对这里的记忆，常常是从周四夜市开始的。\n很多搬来这里的家庭以为，买房最重要的是看房子里面有多新，或者离商场有多近。\n但其实住下来以后，大家最常提起的地方，反而是满家乐广场外面的那个周四夜市。\n在满家乐生活，真正让人觉得安心的，往往是这三件小事。\n第一件事，是下楼就能买到新鲜的晚餐。\n不用大老远开车去塞车，走几步路就能买到想吃的。\n买完顺便和熟络的摊主打个招呼，这种热乎气，才是生活该有的样子。\n第二件事，是总能在街角遇到熟悉的面孔。\n不管是送完孩子上学回来的邻居，还是经常一起喝咖啡的朋友。\n在这里走着走着，随时都能停下来聊几句，不会觉得冷清。\n第三件事，是周末想动就能动的生活圈。\n不管是树荫下散步，还是去打场网球，生活和运动都在步行范围内。\n以前很多家长刚搬来时，只盯着房子本身的面积，担心生活不习惯。\n后来住进满家乐才发现，这里不只是一个住处，更是一家人能慢慢生活的地方。\n如果你也准备搬来吉隆坡，想找一个适合一家人生活的地方。\n现在就点击主页链接免费咨询我，告诉我你的孩子读哪间学校和你的预算，我来帮你推荐适合的区域和公寓。\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 1130, "comments": 20, "er": 37.37, "followers": 3077, "date": "2026-11-19", "url": "https://www.instagram.com/p/Df6p250j49V/", "video": false, "ratio": 0, "score": 38.67, "status": "未处理", "x": 9.4}, {"id": "Df65bTDPFId", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "thealexisquek", "caption": "[OPTIONED OUT] $200K+ Renovated HDB Loft for Sale 🌼\n\n#realestatetiktok #sgrealestate #sgproperty #housetour #hometour", "transcript": "This HDB loft is yours for just 1.49 million. Welcome to this stunning and rare HDB loft with over 1600 sqft of space, just 5 minutes from the MRT. This home has 3 bedrooms, 2 bathrooms and a study, all luxuriously renovated, one of a kind. Now starting with the living room, we have stunning double volume ceilings, stamen chandeliers and sconces, full marble flooring, automated curtains and my favourite, the glass staircase. Moving on to the kitchen, it has the darker tones contrasting with the main living area. You also have provision for a double door fridge. I also love that it has seal stone countertops which makes it a scratch-impact and stain resistant. We have double sinks and a laundry area at the back. On this level, you'll also find the 2 bedrooms and a study, so over to my right, this is the first common bedroom. It is incredibly spacious and has no built-in so you can customise this room to your needs. It also has the same elegant French wall moldings and I love the parking flooring that contrasts with the surroundings. Here we are in the second bedroom and the study, it has been transformed into a vanity corner and a walk-in wardrobe. So you have tons of shelving for all your shoes and your bags and a lot of wardrobe space for all your clothes. And now here we are on the loft level, this is where you'll find the master suite and it is incredibly spacious. So not only can you fit a TV wall, you can also have a keeping-size bed, your side tables are cut and there's still plenty of space to move around. And my favourite part has to be the bathroom hotel style with its elegant glass doors and a bathtub.", "brk": "Hook类型: 痛点直击与稀缺性展示\n结构: 黄金开场报出价格与稀缺卖点 → 沉浸式亮点逐一暴击 → 顶层主卧收尾\n为什么火: 用高颜值精装修和稀缺户型制造视觉冲击，精准触发改善型买家的审美与居住向往\n改编角度: 针对满家乐陪读家庭，拍一套10年经验精选的满家乐大空间公寓，突出挑高客厅与亲子动线", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长刚开始找房的时候，以为只要挑一间离国际学校最近的公寓，每天走路去上学就万事大吉了。\n\n在满家乐做地产10年，我发现家长真正在意的，其实是接送孩子和自己生活的平衡。\n\n第一步，看每天早上怎样接送。\n选房的时候，要看从公寓到学校的路线顺不顺。\n因为早上车流量大，路线顺的话，能省下很多时间。\n这样接送孩子才不会手忙脚乱。\n\n第二步，看父母自己的生活圈。\n有些公寓离学校很近，但周围买菜和喝咖啡很不方便。\n我们要挑一个附近有超市和咖啡馆的地方。\n这样家长在等孩子下课的时候，也能有自己的时间喝杯咖啡。\n\n第三步，考虑通勤方式。\n如果每天要搭LRT或MRT通勤，吉隆坡其他区域也许更适合。\n但在满家乐，这里的优势是生活氛围很适合外籍家庭。\n不管是买进口食品还是运动，都在生活圈里面。\n\n在满家乐做地产10年，我服务过1500多位客户。\n很多陪读家庭一开始也觉得看房很头疼，不知道该挑哪个区域。\n后来我们先了解为什么搬来、孩子读哪间学校、预算多少，再推荐适合的区域和公寓。\n选房，是选一家人未来几年的生活方式。\n\n如果你正准备带着孩子搬来吉隆坡，不知道该怎么选房子。\n现在可以去主页联系我，告诉我你的预算和孩子读哪间学校。\n我会帮你找到适合一家人生活的房子。\n懂满家乐，也懂一家人。", "tags": "realestatetiktok, sgrealestate, sgproperty, housetour, hometour", "bait": false, "type": "Video", "likes": 4097, "comments": 1331, "er": 24.69, "followers": 21982, "date": "2026-11-19", "url": "https://www.instagram.com/p/Df65bTDPFId/", "video": true, "ratio": 0, "score": 36.8, "status": "未处理", "x": 12.6}, {"id": "DedqV8bD4NP", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "These are some of my usual reminders to tenants during handover, but I’m sure there’s more to add. \n\nWhat else did I miss out?", "transcript": "", "brk": "Hook类型: 痛点直击 / 独家干货\n结构: 抛出交房提醒痛点 → 列举核心注意事项 → 互动征集补充\n为什么火: 直击租客和业主交房时的常见盲点与焦虑，引发同行与过来人的共鸣并主动留言\n改编角度: 结合满家乐外籍及陪读家庭交房痛点，盘点租房/买房拿钥匙时必须检查的3个细节，评论区留暗号拿完整验房清单", "my": "为了孩子上学搬来吉隆坡，交钥匙的时候，很多家长都漏掉了这几件事。\n\n在满家乐做地产10年，每次帮外籍家庭办交接，我都会再三提醒：\n\n房子拿到了，不等于事情就结束了。\n\n家长总觉得只要把行李搬进去，生活就能马上步入正轨。\n\n其实不是，还有很多细节直接影响到一家人接下来的居住体验。\n\n第一，检查全屋的电器和冷气。\n每个房间的冷气都要开机试一下，出风正不正常，排水管有没有堵塞。\n在大马生活，冷气是一天都不能坏的。\n试好之后，住进去才不会手忙脚乱。\n\n第二，记录水电网的读数。\n交房这一天的电表、水表数字，一定要拍照留底。\n网络也要提前跟运营商确认开通时间。\n把这些基础搞定，第一周才不会断网断水。\n\n第三，熟悉小区的物业和周边。\n哪里的垃圾房要走哪条通道，访客车位怎么停。\n顺便带孩子去走一遍到学校的路线，看几分钟能走到。\n把这些流程走熟，心里才有底。\n\n以前带新客户看房，大家只看房间大不大、采光好不好。\n常常搬进来才发现，网络还没通，冷气滴水，接送孩子手忙脚乱。\n\n现在按这三步交接，一家人住进来第一天就能安稳喝上一杯咖啡。\n\n如果你准备搬来满家乐，或者正在看房。\n点击主页链接联系我，免费了解适合陪读家庭的区域和公寓。", "tags": "", "bait": false, "type": "Carousel", "likes": 718, "comments": 12, "er": 23.72, "followers": 3077, "date": "2026-10-14", "url": "https://www.instagram.com/p/DedqV8bD4NP/", "video": false, "ratio": 0, "score": 24.5, "status": "未处理", "x": 5.9}, {"id": "Df4dPzpIzRm", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "I still remember how difficult it was to find time for the people I loved when I was deep in the corporate grind.\n\nBack then, my calendar was always full. There was always another deadline, another urgent email, another reason why something personal had to wait. I kept telling myself that I was working hard for my family, and that one day, all those sacrifices would be worth it.\n\nBut there’s something I’ve come to understand as I’ve gotten older. Our parents are getting older too. And while we’re busy building a better future for them, they’re quietly learning to get by without us in the present.\n\nI left my corporate career at 31 after reaching financial independence. Looking back, one of the most meaningful things that money has given me isn’t the ability to buy more things. It’s the freedom to be present for the people I love.\n\nI know not everyone has the luxury of stepping away from work. And I know that providing for our families is, in itself, an act of love.\n\nBut I think about ho", "transcript": "", "brk": "Hook类型: 身份共鸣与情感痛点直击\n结构: 职场内卷牺牲陪伴 → 惊觉父母老去现状 → 财务独立跳出循环 → 探讨陪伴的真正意义\n为什么火: 戳中无数职场人因忙碌而忽略家人的深度内疚与情感共鸣\n改编角度: 针对满家乐陪读家庭与异地业主，讲述“为了孩子/父母换到满家乐，不仅是换房子，更是换一种能真正陪伴家人的生活方式”", "my": "在满家乐做地产10年，我接手过很多陪读妈妈的电话。\n大家都觉得，为了孩子转学搬来吉隆坡，最难的是搞定国际学校的申请和签证。\n其实真正住下来之后，家长每天焦虑的往往不是这些，而是生活里各种琐碎的适应。\n很多家庭搬来以后，把大部分精力都花在找最贵的房子或者盯着每一步流程上。\n以为只要房子挑对了，全家人自然就能适应这里的生活。\n但在满家乐待久了，我发现选房其实不是选硬件，而是选一家人未来几年的生活方式。\n第一件事，是看每天早上怎样接送。\n学校离得近不近，路上要花多少时间，直接决定了你每天的心情。\n不用每天起得特别早去赶路，接送完孩子还能顺便喝杯咖啡，生活才不会变成连轴转。\n第二件事，是看父母自己的生活圈。\n不管是去树荫下走一走呼吸新鲜空气，还是买菜、运动、做普拉提，在附近都能找到地方。\n照顾好孩子的同时，也别忘了留出自己的空间。\n第三件事，是看如果每天搭LRT或者MRT通勤，是不是应该看看吉隆坡其他区域。\n如果不需要天天往市中心跑，满家乐这种走几步就能买菜、散步、喝咖啡的生活圈，才真正适合陪读家庭。\n我见过有些家长，当初为了图便宜搬到离学校很远的地方。\n每天花一个多小时在路上接送，大人累，孩子也跟着折腾。\n后来换到满家乐，走路去上学，下楼就能买到新鲜食材，周末还能带着孩子去游泳。\n生活节奏慢下来了，脸上的笑容也变多了。\n如果你也准备带着孩子搬来满家乐，想找个适合一家人生活的地方。\n现在就可以联系我，告诉我你孩子读哪间学校和大概预算，我来帮你推荐合适的区域和公寓。\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 19360, "comments": 188, "er": 15.15, "followers": 129057, "date": "2026-11-18", "url": "https://www.instagram.com/p/Df4dPzpIzRm/", "video": false, "ratio": 0, "score": 15.44, "status": "未处理", "x": 8.2}, {"id": "DfJR2fZPCQe", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "thealexisquek", "caption": "[SOLD] District 16 Semi-Detached Gem for Sale ♥️ \n\n✅ 5 Bed 5 Bath\n✅ Car Porch for 2 Cars + EV Charger\n✅ Well-renovated, option to come furnished \n\n#realestatetiktok #sgrealestate #sgproperty #housetour #hometour", "transcript": "The semi-detech home is yours for $3.9 million. Welcome to this three-story semi-detech home in District 16. This well-renovated gem has over 5,000 square feet of built-up space on more than 3,000 square feet of that, so let's go in and check it out. So welcome in, this entire home has been done up in the modern classic style with elegant wall moldings, statement chandeliers to give this home a timeless luxurious feel. You also get full marble flooring and because of the many full-length windows around the first level, your home always feels spacious and bright. So here we are in the main dining area, you can definitely fit a bigger dining set and I love the statement gauchanalli is hanging above and if you want a more casual meal then you have a second dining option to the back. This is your island counter which is perfect for breakfast or your morning coffee. Here we are in the dry kitchen area and I love the contrast between the white and the dark woods. It's also fully equipped with everything you need and if you're doing heavier cooking there is a wet kitchen setup outside. Now if you're worried about storage, fret not because to my left there is an entire wall of cabinetry and I love the classic detailing which makes it feel part of the architecture. Now here we are on the second floor, this is where you'll find the stunning master bedroom which is a continuation of the home's modern classic theme. So you have a statement chandelier, very spacious side tables, elegant wall moldings and I love the contrast of the boot flooring with the white cabinetry. Now here we are on the other side, we have a very spacious vanity corner with a glass cabinet to display all your jewelry and watches and on my right you have a spacious sink area for you to do your hair and your makeup. Plus there is a wet bathroom at the front. On this level you'll also find your first family lounge and you're currently using it as a home gym and this is where you'll also find your first two common bedrooms.", "brk": "Hook类型: 成果/房源展示直击\n结构: 报价格与区域 → 进门客厅与设计亮点 → 厨房餐厅与细节 → 二楼主卧与多功能区\n为什么火: 直奔主题展示高品质房源细节和空间感，满足潜在买家对理想之家的想象\n改编角度: 结合满家乐10年经验，拍一套满家乐适合家庭的大房源内景Vlog，重点展示空间如何满足陪读家庭生活需求，评论区留5拿同款资料", "my": "在满家乐做地产10年，我看过太多家庭搬来吉隆坡。\n很多人以为，给孩子找国际学校最重要的是看房子有多豪华。\n其实真正住下来，家长关心的根本不是这些。\n选房，是选一家人未来几年的生活方式。\n在满家乐，家长真正在意的其实是每天早上怎样接送。\n如果每天要花很长时间在路上，大人和孩子都会很累。\n所以走路上学的便利，往往比房子本身更大更重要。\n另一个大家很在意的是父母自己的生活圈。\n在满家乐10年，我发现大家都很看重买菜和生活是不是方便。\n新鲜的、进口的，都在附近，生活才不会手忙脚乱。\n还有就是每天想动就能动。\n网球、普拉提、瑜伽，或者去按摩放松一下，就在生活圈里。\n以前很多家长刚搬来时，只看房子的面积大不大。\n住了一段时间才发现，接送不方便、附近没有地方买菜，生活会非常吃力。\n换成从生活方式出发来选房之后，每一天接送孩子从容很多，父母也有了自己的时间。\n如果你也准备带孩子搬来吉隆坡，想找一个适合一家人生活的地方。\n可以先了解为什么搬来、孩子读哪间学校、预算多少。\n点击主页联系我，我来帮你推荐适合的区域和公寓。\n懂满家乐，也懂一家人。", "tags": "realestatetiktok, sgrealestate, sgproperty, housetour, hometour", "bait": false, "type": "Video", "likes": 632, "comments": 583, "er": 5.53, "followers": 21982, "date": "2026-10-31", "url": "https://www.instagram.com/p/DfJR2fZPCQe/", "video": true, "ratio": 0, "score": 10.83, "status": "未处理", "x": 3.7}, {"id": "DgH5_wDI3gF", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "Today, thousands of 12-year-olds across Singapore received their PSLE results.\n\nSome families are celebrating. Others are quietly coming to terms with results they hadn’t hoped for. And somewhere, a child who gave their very best is wondering whether they’ve disappointed the people they love most.\n\nI know that feeling because I was once that child.\n\nI grew up in a family where money was tight. We couldn’t afford tuition, so my mum became my teacher.\n\nShe gave up her full-time job to care for me, cooked my meals, and sat beside me every night while I studied. Even after I’d fallen asleep, she’d stay up into the wee hours of the morning, writing definitions of English words on my worksheets so I could revise more easily the next day.\n\nI still remember those worksheets. And when I received my PSLE results, I remember wondering whether I’d done enough to make all her sacrifices worth it.\n\nIt took me years to understand how much love was hidden in those ordinary moments. The quiet ways she ", "transcript": "", "brk": "Hook类型: 身份共鸣与情感痛点直击\n结构: 节点事件切入(考试放榜) → 个人童年回忆与母亲付出 → 情感升华与家长共鸣\n为什么火: 利用全社会关注的考试节点，通过细腻真实的亲情记忆引发强烈情感共鸣\n改编角度: 结合陪读妈妈与满家乐国际学校背景，讲述妈妈为孩子择校和适应新环境付出的隐形牺牲", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长刚开始找房子，以为一定要挑离国际学校最近的楼盘，每天走路两分钟，才能省下所有时间。\n\n其实不是，选房是选一家人未来几年的生活方式。\n\n在满家乐做地产10年来，我陪着1,500多位客户看过房，我发现家长真正在意的，常常是这几件事。\n\n第一件是每天早上怎样接送。\n选房的时候，要想清楚是全职妈妈自己开车，还是让孩子坐校车，或者走路上学。\n把这条路线走一遍，看看早高峰堵不堵，接送顺不顺。\n这样每天早上才不会手忙脚乱。\n\n第二件是父母自己的生活圈。\n陪读不只是照顾孩子，父母也要有自己的生活。\n附近要有常去的咖啡馆，有想吃的餐厅，买菜要方便。\n这样下午才有地方放松，日子才过得舒服。\n\n第三件是居住环境。\n如果每天要搭LRT或MRT去吉隆坡市区上班，吉隆坡其他区域也许更适合。\n如果在满家乐，就要看小区安静不清静，有没有树荫可以散步。\n家里空间够不够大，一家人住得才舒服。\n\n以前很多家长只盯着离学校最近的房子，结果忽略了自己的生活圈，住进去才发现每天买菜很不方便。\n\n用对了方法，先了解为什么搬来、孩子读哪间学校、预算多少，再推荐适合的区域和公寓。\n\n如果你准备搬来满家乐，想找适合一家人生活的地方。\n\n可以在评论区留言，或者直接联系我，我们先聊聊你的需求。\n\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 13263, "comments": 152, "er": 10.39, "followers": 129057, "date": "2026-11-24", "url": "https://www.instagram.com/p/DgH5_wDI3gF/", "video": false, "ratio": 0, "score": 10.63, "status": "未处理", "x": 5.6}, {"id": "DgCkzwUvXa0", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "thealexisquek", "caption": "Freehold 3 Bedder in the East for just $1.79M 🏠 \n\n✅ ~5 Minutes to Mountbatten MRT\n✅ High Floor, Corner Unit, 3 Bed 2 Bath\n✅ Unblocked Views of Stadium and Marina Bay Sands\n✅ Tons of Facilities including Rooftop Pool, Screening Hall, Pool Table and more\n\n#realestatetiktok #sgrealestate #sgproperty #housetour #hometour", "transcript": "Get a freehold 3-better here for just 1.79 million. Welcome to this high-floor freehold 3-better in the east and we're just 5 minutes from the MRT. I'm starting our home tour here because look at the amazing view you can see all the way to stadium and Marina Bay Sands. Now moving back into the home this is a 3-bit two-buck unit you can see it's very spacious and well maintained ready for you to move right in. We have a very squarish living and dining area and the entire home is always bright and breezy thanks to the balcony. And now on to the bedrooms so this entire unit is in a dumbbell layout you have the master bedroom on one end the common bedrooms on the other so welcome in this is a very spacious bedroom you have full height wardrobes with space for luggage at the top there's also space for your side tables a king-size bed and my favorite part is actually this hotel style bathroom they've separated the sink area with your toilet and shower. Now on the other side of the home you'll find the enclosed kitchen with glass panels so it feels more spacious it is also fully equipped with everything you need including an oven you have a three-hop stove and there's even space for your laundry.", "brk": "Hook类型: 核心卖点直击（黄金地段+稀缺户型+震撼景观）\n结构: 报出核心亮点（价格/产权/位置） → 景观与客厅展示 → 卧室布局与亮点 → 厨房与细节介绍\n为什么火: 用「黄金地段+高性价比总价+绝美景观」迅速抓住刚需与改善型买家的眼球，直奔主题不啰嗦。\n改编角度: 针对满家乐陪读家庭，用「10年满家乐经验，带你看一套步行到学校、带无敌视野的3房家庭公寓」切入。", "my": "在满家乐做地产10年，我发现家长真正在意的，从来不是房子有多大，而是每天早上接送孩子要花多少时间。\n\n很多人以为，为了孩子上学搬来吉隆坡，一定要买离学校最近、或者预算最高的新公寓。\n\n其实不是。选房，是选一家人未来几年的生活方式，不只是看离学校多近。\n\n第一，每天早上怎样接送。\n我们看房时，先算一下从公寓到国际学校的路线。\n看路况顺不顺，有没有人行道可以走。\n走路上学的便利，能帮你省下每天早上塞车的时间。\n\n第二，父母自己的生活圈。\n看完房子，我们要去附近走走。\n看有没有常去的那家咖啡，买菜方不方便。\n父母有自己的生活圈，照顾孩子才不会觉得累。\n\n第三，居住环境是不是适合一家人。\n我们要找安静一点的居住环境，还要有更大的家庭生活空间。\n看客厅够不够宽敞，房间是不是采光好。\n住得舒服，一家人才会在吉隆坡安稳地生活。\n\n以前很多家长刚搬来的时候，只看网上的照片，结果搬进去才发现周围买个菜都要开车很久，每天接送孩子像打仗一样。\n\n现在，我们先了解你为什么搬来、孩子读哪间学校、预算多少，再推荐适合的区域和公寓，带你看房，陪你走完整个买卖流程。\n\n准备搬来吉隆坡的家长，现在就主页联系我，我们先聊聊你一家的需求。\n\n懂满家乐，也懂一家人。", "tags": "realestatetiktok, sgrealestate, sgproperty, housetour, hometour", "bait": false, "type": "Video", "likes": 409, "comments": 309, "er": 3.27, "followers": 21982, "date": "2026-11-22", "url": "https://www.instagram.com/p/DgCkzwUvXa0/", "video": true, "ratio": 0, "score": 6.08, "status": "未处理", "x": 2.1}, {"id": "DgXXOEzo1w5", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "I used to think I needed to be more disciplined.\n\nWhenever I procrastinated or fell behind, I’d get frustrated with myself and promise to try harder the next day. \n\nBut over time, I’ve realised that the answer isn’t always more willpower. Sometimes, it’s simply making things easier to start and giving yourself room to make mistakes.\n\nLooking back, it was the small habits I kept returning to that helped me build towards financial independence and eventually retire from my 9-to-5 at 31.\n\nAnd perhaps that’s what I’ve come to appreciate most. Progress doesn’t have to feel like a constant battle with yourself.\n\nI came across these Japanese concepts and thought they were worth sharing. They’re a lovely reminder that you don’t have to change everything about yourself to start changing your life.\n\nSwipe through, and save these 7 ideas for a day when you’re struggling to get started. 🤎\n\n{RedDotFIRE, Japanese habits, Kaizen, Ikigai, Hara Hachibu, Kintsugi, Wabi Sabi, Seiri Seiton, Japanese philo", "transcript": "", "brk": "Hook类型: 身份共鸣与反常识\n结构: 纠结于自律与内耗 → 转换视角揭示真相 → 给出日式轻量习惯\n为什么火: 戳中大众想自律却总拖延的痛点，用轻松的哲学解法提供情绪价值。\n改编角度: 针对陪读妈妈想在满家乐安家却怕麻烦的痛点，分享“降低选房焦虑”的3个微习惯。", "my": "以前总觉得，为了孩子上学搬来吉隆坡，每天接送和照顾生活起居，一定要靠自己撑着，再累也要咬牙坚持。\n\n每当觉得分身乏术或者手忙脚乱的时候，就会责怪自己不够适应，想着明天再多花点力气。\n\n但在满家乐做地产10年，我发现答案其实不是更紧绷，而是把每天的生活过得顺手一点，给全家人多一点适应的时间。\n\n选房，是选一家人未来几年的生活方式，不一定要把所有事情同时扛下来。\n\n回过头来看，常常是那些每天都在重复的小细节，帮一个外籍家庭真正在这里安定下来。\n\n第一，每天早上怎样接送。住在学校附近或者走路上学，能省下不少在路上堵车的时间。\n\n第二，父母自己的生活圈。买菜、喝咖啡、散步都在附近，不用每天跑很远去处理琐事。\n\n第三，更大的家庭生活空间。家里宽敞舒服，大人小孩都有自己的角落，生活才不会觉得局促。\n\n以前很多家长刚搬来的时候，总觉得自己要跑遍吉隆坡每个区域才算负责。\n\n后来发现，顺着一家人的生活节奏来，每天早上送完孩子去喝杯咖啡，下午在树荫下走一走，日子慢慢就顺了。\n\n如果你正准备带着孩子搬来，选房的时候，你不愿意妥协的是哪一个？\n\n评论区告诉我，准备搬来的先收藏这篇。", "tags": "", "bait": false, "type": "Carousel", "likes": 7187, "comments": 26, "er": 5.59, "followers": 129057, "date": "2026-11-30", "url": "https://www.instagram.com/p/DgXXOEzo1w5/", "video": false, "ratio": 0, "score": 5.63, "status": "未处理", "x": 3.0}, {"id": "DgZGy2pPsXZ", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "Did any of you notice the 🚦?", "transcript": "Hei, semuanya. Selamat pagi. Saya rasa kalau anda tinggal di Monchiara, anda harus tahu sekarang di mana saya berada. Dan saya mahu menunjukkan anda. Anda mengetahui sesuatu? Ah ah ah ah. Jadi, saya rasa anda sudah berjaya di dalam perjalanan. Ya, keadaan di Kondisi, di Janssen. Terima kasih banyak, semua. Saya hanya mahu beri anda periksaan di sana.", "brk": "Hook类型: 身份共鸣\n结构: 标志性地标切入 → 互动抛包袱 → 社区生活氛围展示\n为什么火: 用满家乐本地人才懂的红绿灯和地标建立圈子认同感，精准吸引当地居民驻足。\n改编角度: 拍满家乐国际学校上学必经的红绿灯或咖啡馆，问陪读妈妈「送完孩子会去哪家喝咖啡」，引出家庭选房的便利痛点。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n在满家乐做地产10年，我发现家长们常常有一个误区，以为只要盯着学校周边的房子，每天接送就一定最省心。\n其实真的不是这样。\n走路上学的便利，安静一点的居住环境，还有更大的家庭生活空间，这三样东西往往很难同时拥有。\n在满家乐做地产10年，有几件事，我知道不用担心。\n第一件，是每天早上怎样接送。\n你看，选房不只是看地图上的直线距离，还要看早上的车流和人行道顺不顺。\n走在树荫下呼吸新鲜空气，送完孩子还能顺便买杯咖啡，这才是每天都要过的日子。\n第二件，是父母自己的生活圈。\n不管是网球、普拉提、瑜伽，还是去按摩放松一下，或者在附近买到新鲜和进口的食材。\n选一个走路就能到的生活圈，大人自己的生活才不会因为搬家而停下来。\n第三件，是如果每天都要搭LRT或MRT通勤，其实吉隆坡其他区域也许更适合。\n懂满家乐，也懂一家人。\n以前很多家长刚来的时候，只想着离国际学校越近越好，结果忽略了买菜、运动和自己的生活空间，住起来反而觉得不方便。\n现在大家都会先想清楚，自己和家人每天最看重的是哪一种生活方式。\n如果你也准备带着孩子搬来满家乐，想找一个适合一家人生活的房子，可以直接找我聊聊。\n我会先了解你为什么搬来、孩子读哪间学校、预算多少，再推荐适合的区域和公寓，带你看房，陪你走完整个买卖或者租房流程。\n你不愿意妥协的是哪一个？评论区告诉我，准备搬来的先收藏这篇。", "tags": "", "bait": false, "type": "Video", "likes": 111, "comments": 15, "er": 4.09, "followers": 3077, "date": "2026-12-01", "url": "https://www.instagram.com/p/DgZGy2pPsXZ/", "video": true, "ratio": 0, "score": 5.07, "status": "未处理", "x": 1.2}, {"id": "DgPrtxJI3Xo", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "I used to think that as long as I worked hard enough, there would always be time for the people I love later.\n\nAfter the next promotion. When work became less busy. When I’d finally saved enough.\n\nBut the older I get, the more I realise that while we’re busy building our futures, our parents are growing older too.\n\nOne of the biggest reasons I worked towards financial independence and retired from my 9-to-5 at 31 was to have more time for my family.\n\nSince then, I’ve come to appreciate the smallest moments a lot more. Having dinner together without rushing off. Listening to Mum talk about her day without thinking about the work waiting for me.\n\nThere’s still so much I want to do with her, and I don’t want to keep assuming there’ll always be another chance.\n\nWe spend so much of our lives trying to give our parents a better life, sometimes forgetting that what they may want most is simply more time with us. 🤎\n\nIf you’re lucky enough to still have your mum around, perhaps this is your lit", "transcript": "", "brk": "Hook类型: 痛点直击 / 情感共鸣\n结构: 过去盲目拼搏的认知误区 → 醒悟父母在变老 → 追求财务自由的真实目的其实是陪伴\n为什么火: 直击现代人“拼命赚钱却忽略陪伴父母”的普遍愧疚感与情感软肋\n改编角度: 结合陪读家庭与异地父母痛点，讲为什么提早搬到满家乐或买大房，是为了能从容陪孩子长大、接父母来小住，找回生活本质。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多人以为，只要预算给够，挑一套最大最新的房子，搬过来就万事大吉了。\n\n在满家乐做地产10年，我发现根本不是这样。\n\n选房，其实是选一家人未来几年的生活方式。\n\n第一，每天早上怎样接送。\n房子离国际学校再好，如果路上堵得走不动，每天早起赶时间，一家人都要发脾气。\n我们要看的是上学路线顺不顺，早上几分钟能到学校，让孩子和大人不用慌慌张张。\n\n第二，父母自己的生活圈。\n搬到新地方，不能只有房子和学校。\n我们要看附近有没有能喝杯好咖啡的地方，有没有地方能买到新鲜菜，还有想运动的时候，网球场和普拉提馆是不是就在步行范围内。\n\n第三，如果每天搭LRT或MRT通勤，吉隆坡其他区域也许更适合。\n满家乐有它的好，但它不是唯一的答案，要看你的工作和出行习惯到底在哪里。\n\n以前很多家长只看房子够不够大，搬进来才发现每天接送像打仗，自己想买个菜都要开车跑很远。\n\n现在大家慢慢懂得，房子周边的生活细节，才决定了你在吉隆坡的日子过得舒不舒服。\n\n如果你正准备带着孩子搬来，不知道该从哪个区域和公寓开始看，可以先跟我聊聊。\n\n我会先了解你为什么搬来、孩子读哪间学校、预算多少，再推荐适合的区域和公寓。\n\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 5925, "comments": 96, "er": 4.67, "followers": 129057, "date": "2026-11-27", "url": "https://www.instagram.com/p/DgPrtxJI3Xo/", "video": false, "ratio": 0, "score": 4.81, "status": "未处理", "x": 2.5}, {"id": "DfM2ea6j7NR", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "🚨 A NEW SERIES! We’re taking you around Mont Kiara, one street at a time. \n\nIntroducing ‘DISCOVERING JALAN KIARA’ — a little neighbourhood exploration where we walk the streets, check out what’s new, revisit familiar places and discover things you might have missed.\n\nAnd we’re kicking things off with Jalan Kiara 5!\n\nFrom a new @buttermood.my to the shops around @verveshops and @b.lot_mk , come explore this part of Mont Kiara with us.\n\n🎥 Watch our very first episode on YouTube. \n🔗 Link in bio. \n\nStay tuned as we take you down more Jalan Kiara streets in the upcoming episodes!", "transcript": "", "brk": "Hook类型: 身份共鸣与街区探索\n结构: 预告新系列 → 街区实地漫步 → 引流YouTube完整版\n为什么火: 用第一视角带逛熟悉街区，精准吸引想了解或居住在满家乐的人\n改编角度: 结合陪读妈妈视角，拍Jalan Kiara 5走路上学路线和周边配套，评论区留5拿资料", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n在满家乐做地产10年，我带过很多家庭看房。\n很多家长刚来的时候以为，只要找一间离国际学校最近的公寓，每天接送就会最轻松。\n\n但其实不是这样。\n走下来你会发现，家长真正在意的，常常是这几件事。\n\n第一件是每天早上怎样接送。\n路上好不好走，有没有人行道，过马路安不安全。\n这决定了你每天早上是心情舒畅，还是手忙脚乱。\n\n第二件是父母自己的生活圈。\n买菜方不方便，有没有常去的好咖啡，想动的时候能不能去打网球。\n如果每天只是接送孩子，大人自己待着觉得闷，日子久了也会累。\n\n第三件是如果每天搭LRT或MRT通勤，其实吉隆坡其他区域也许更适合。\n满家乐有它的生活方式，但并不是每个人都适合同样的节奏。\n\n选房，是一家人未来几年的生活方式。\n你不愿意妥协的是哪一个。\n是走路上学的便利，安静一点的居住环境，还是更大的家庭生活空间。\n\n如果你正准备搬来吉隆坡，想找一个适合一家人生活的地方。\n你可以先了解为什么搬来，孩子读哪间学校，预算多少。\n点击主页链接找我聊聊，我带你看看适合的区域和公寓。\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 124, "comments": 6, "er": 4.22, "followers": 3077, "date": "2026-11-01", "url": "https://www.instagram.com/p/DfM2ea6j7NR/", "video": false, "ratio": 0, "score": 4.61, "status": "未处理", "x": 1.1}, {"id": "Dfd9Kp-jxzr", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "Every Sunday in Mont Kiara feels a little different", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 标志性周日场景引入 → 满家乐生活氛围展示 → 引导向往与认同\n为什么火: 精准捕捉满家乐目标客群对松弛生活方式的向往，引发情感共鸣\n改编角度: 结合陪读妈妈或外籍家庭视角，展示满家乐周日漫步及亲子日常，引出咨询房源", "my": "在满家乐待了10年，每个星期天的感觉都不太一样。\n很多人以为，搬来吉隆坡陪读，每天的生活就是围着学校和家转。\n其实不是，陪读不只是照顾孩子，也是父母自己的生活。\n在满家乐做地产10年，我发现家长真正想要的，常常是这几件事。\n第一件，是早上送完孩子，能坐在常去的那家店喝一杯好咖啡。\n有常去的老地方，也还有一串想试的新店，咖啡香陪着你开始新的一天。\n第二件，是想吃点什么的时候，楼下总有一家想去的餐厅，晚餐不用发愁。\n第三件，是早上能在树荫下走一走，呼吸新鲜空气，让脑袋也清醒一下。\n第四件，是买菜很方便，新鲜的、进口的，走几步路都在附近。\n第五件，是想动就能动，网球、普拉提、瑜伽，或者去按摩放松一下。\n第六件，是走在路上，总有熟悉的笑脸跟你打招呼。\n以前客户常问，搬来这里会不会不习惯，每天是不是只有接送孩子。\n选了对的公寓和生活圈以后，陪读的日子也可以过得很舒服。\n我是Cindy，在满家乐做房地产10年，服务过1500多位客户。\n如果你也准备带孩子过来，不知道该怎么选房子，先来找我聊聊。\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 125, "comments": 4, "er": 4.19, "followers": 3077, "date": "2026-11-08", "url": "https://www.instagram.com/p/Dfd9Kp-jxzr/", "video": false, "ratio": 0, "score": 4.45, "status": "未处理", "x": 1.1}, {"id": "DgCpm9Jj6_S", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 105, "comments": 4, "er": 3.54, "followers": 3077, "date": "2026-11-22", "url": "https://www.instagram.com/p/DgCpm9Jj6_S/", "video": false, "ratio": 0, "score": 3.8, "status": "未处理", "x": 0.9}, {"id": "DeeJdoIj-LO", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "Real footage. No AI.\n\nRecorded during MCO.", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 55, "comments": 20, "er": 2.44, "followers": 3077, "date": "2026-10-14", "url": "https://www.instagram.com/p/DeeJdoIj-LO/", "video": false, "ratio": 0, "score": 3.74, "status": "未处理", "x": 0.9}, {"id": "DgMC71WD8Kw", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "Salt bread 🥐 lovers, there’s a new spot in Mont Kiara! This is LEGIT! ✅\n\nCongratulations @chitchat.kl 🇰🇷 on your first day of soft opening at Arcoris, Mont Kiara!\n\nAlways nice to see new businesses bringing something different to our neighbourhood. Wishing the team a great start and many more happy customers ahead! ❤️", "transcript": "", "brk": "Hook类型: 痛点直击/本地生活共鸣\n结构: 发现满家乐新店 → 实测推荐(盐面包) → 表达社区祝福\n为什么火: 精准捕捉满家乐居民对新美食和社区热点的关注，引发本地圈子的转发\n改编角度: 盘点满家乐Arcoris新开的韩系面包店，结合陪读家庭周末去处，评论区引导留「5」拿满家乐亲子生活地图", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n在满家乐做地产10年，我经常听到家长说，只要楼下新开了一家好吃的面包店或者咖啡馆，周末带孩子出门散步就有了新去处。\n\n很多家长以为，买房只要看户型和价格就行。\n\n其实，一家人真正住得舒服，看的是楼下有没有让人想散步的街道，还有转角遇到新鲜好去处的小惊喜。\n\n在满家乐做地产10年，我发现家长真正在意的，常常是这几件事：\n\n第一，每天早上怎样接送。住在学校附近或者走路上学，能省下不少在车里堵着的时间，大人小孩早上都不用慌慌张张。\n\n第二，父母自己的生活圈。楼下有没有常去的咖啡店，周末想吃点新鲜的或者找个地方放松，出门走几步就能到。\n\n第三，如果每天搭 LRT 或 MRT 通勤，吉隆坡其他区域也许更适合。满家乐更适合注重家庭生活和孩子上学的家长。\n\n以前很多家长刚搬来时，只盯着房子本身的面积，结果住进来才发现，附近买菜、送孩子上学、周末一家人散步不够方便。\n\n用对方法以后，先了解为什么搬来、孩子读哪间学校、预算多少，再找到适合一家人生活的地方，每天的生活就会顺手很多。\n\n选房，是选一家人未来几年的生活方式。\n\n如果你正准备带着孩子搬来满家乐，想找个适合一家人生活的房子，可以找我聊聊。\n\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 99, "comments": 4, "er": 3.35, "followers": 3077, "date": "2026-11-26", "url": "https://www.instagram.com/p/DgMC71WD8Kw/", "video": false, "ratio": 0, "score": 3.61, "status": "未处理", "x": 0.9}, {"id": "DeNw06hj6e7", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "I think that’s one of the things I enjoy most about this business.", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 展示日常工作场景 → 表达享受过程 → 引发同理心与互动\n为什么火: 以真诚、轻松的视角展现行业美好一面，拉近与观众的距离\n改编角度: 结合满家乐10年经验，分享带陪读妈妈或外籍家庭找到理想房子的瞬间感悟", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长觉得，找房子就是要跑遍全城，把所有楼盘看个遍才能放心。\n\n其实不是。在满家乐做地产10年，我发现大家真正要找的，是一个能让一家人安顿下来的生活节奏。\n\n如果你也准备带着孩子搬来，有几件事不用担心。\n\n第一，每天早上怎样接送。\n选一个走路能到学校，或者车程不用很久的公寓。\n这样早上不用太早起床，路上少塞一会儿车，大人和孩子一天的心情都会好很多。\n\n第二，父母自己的生活圈。\n在附近找一家常去的咖啡馆，买菜、散步、运动都在走路范围里。\n生活方便了，陪读的日子才不会觉得闷。\n\n第三，如果每天要搭LRT或MRT通勤，吉隆坡其他区域也许更适合。\n满家乐有它的生活方式，先清楚自己每天的路线，才不会挑错地方。\n\n在满家乐做地产10年，我服务过1,500+位客户。\n以前很多家长刚来的时候，总担心人生地不熟，不知道该选哪一个小区。\n后来理清了孩子上学和一家人的生活需求，慢慢就找到了适合的房子，每天下楼买菜、喝咖啡，日子过得很顺。\n\n如果你也准备搬来满家乐，不知道该怎么选区域和公寓。\n可以先联系我，告诉我你为什么搬来、孩子读哪间学校，还有你的预算。\n我会帮你推荐适合的房子，带你看房，陪你走完整个流程。\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 84, "comments": 3, "er": 2.83, "followers": 3077, "date": "2026-10-08", "url": "https://www.instagram.com/p/DeNw06hj6e7/", "video": false, "ratio": 0, "score": 3.02, "status": "未处理", "x": 0.7}, {"id": "DghXq0ozeiv", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "thealexisquek", "caption": "FOR SALE: Stunning High Floor 2 Bedder with an Amazing Nature Park View for just $1.15M 😍\n\n✅ High Floor, 667 sqft Home\n✅ Pure Sale, No Extension Needed\n✅ Well-maintained, Move-in Condition + Full Condo Facilities \n\n#realestatetiktok #sgrealestate #sgproperty #housetour #hometour", "transcript": "This view is just for just 1.15 million. Welcome to this 2-bed-to-bath home, 667 sqft. We're in a high floor with this amazing view of the Nature Park and the Reservoir. Wow! It's not just the view, this project also has two tennis courts, a 50-meter lap pool and many other facilities. Moving back into the home, the first thing you notice is the super high ceilings of 3.3 meters. Renovations are also kept simple so you have this practical and slim TV feature wall, which means the distance between your TV and the sofa is really comfortable. With this layout, you also get a proper dining area and I really love what the seller has done, so he has extended the kitchen countertop not only due to extra space to prepare your food, it also acts as a really nice separation between the place where you cook and the living area. Now moving down this corridor, here's where you'll find the 2-bedrooms and 2-bathrooms. So here is the common bath, you have really pristine countertops, very well maintained and a window for natural ventilation. This is a common bedroom, it is currently used as a study but because there are no built-ins, it can be converted back into a bedroom and it also shares the same amazing view as the living area. The final part of our home tour is the master bedroom, so it comes with its own attached bath, with sliding doors to save space. I also love that it has a full-height wardrobe so you can put your luggage above, there's also space for side tables and my favourite, the amazing green review.", "brk": "Hook类型: 视觉震撼与价格反差\n结构: 黄金视野吸睛 → 核心亮点速报 → 户型动线详解\n为什么火: 用无敌景观直击痛点，配合清晰的户型优缺点解析，建立专业信任\n改编角度: 针对满家乐陪读家庭，拍摄高层景观与高性价比户型，强调走路上学与安静空间", "my": "在满家乐做地产10年，我看过很多房子。\n\n很多家长刚来的时候以为，买房一定要找最新、最贵、名气最大的楼盘。\n\n其实不是，选房是选一家人未来几年的生活方式。\n\n今天带大家看一套在满家乐很受欢迎的两房公寓，实用面积很适合陪读家庭。\n\n高楼层的视野很好，早上打开窗户就能看到外面的绿树和阳光。\n\n满家乐的配套一直很齐全，不仅有游泳池、网球场，下楼走几步就能买到新鲜的蔬菜和一杯好咖啡。\n\n客厅的层高很舒适，空间感很好，不需要复杂的装修，摆上沙发和电视就能直接住进来。\n\n厨房和餐厅的动线很实用，不管是做饭还是准备早餐都很顺手，家里的每个人都能找到舒服的角落。\n\n走过这条过道，里面是两间卧室和两间浴室。\n\n次卧的采光很好，没有做复杂的固定木工，以后可以根据孩子的需要随时调整，当成书房或者卧室都很合适。\n\n主卧室的空间很安静，带独立的浴室，衣柜的收纳空间也足够放一家人的行李。\n\n以前很多家长带着孩子刚来吉隆坡，不知道该怎么选区域，常常看得很纠结，花了很多时间到处跑。\n\n现在有了固定的生活圈，每天接送孩子上学很方便，周末还能在树荫下散步，生活节奏刚刚好。\n\n如果你准备搬来满家乐，想了解适合陪读家庭的房子，可以私信我聊聊你的预算和需求。\n\n懂满家乐，也懂一家人。", "tags": "realestatetiktok, sgrealestate, sgproperty, housetour, hometour", "bait": false, "type": "Video", "likes": 222, "comments": 140, "er": 1.65, "followers": 21982, "date": "2026-12-04", "url": "https://www.instagram.com/p/DghXq0ozeiv/", "video": true, "ratio": 0, "score": 2.92, "status": "未处理", "x": 1.0}, {"id": "DfrzPcFPCEh", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "chong.teckseng", "caption": "I just love seeing this kind of thing. \n\nOne thing I’ve always said is that in Malaysia, we know how to build but unfortunately many are not trained to maintain. \n\nBut not the case in many of these OG buildings in Mont Kiara. Well done 👍.", "transcript": "Hai, saya di Mojjara Falangi Saya akan tunjukkan kepada anda bagaimana mereka sebenarnya memasak tempatnya Mereka boleh memasak pakaian Bagus, Abang Saya tak tanya ada pakaian yang boleh saya cakap Terima kasih Bagus Bukan hanya memasak Tengoklah Puan di depan Walaupun ia di depan dengan pakaian tetapi masih seorang bintang Baguslah, Kak Terima kasih", "brk": "Hook类型: 痛点直击（点出马来西亚「只会建不会维护」的行业通病）\n结构: 夸赞现状 → 指出大马普遍痛点 → 肯定满家乐老牌公寓的保养\n为什么火: 说中了大马人对房地产「重建设、轻物业」的共鸣，且点名满家乐老牌子抗打\n改编角度: 拍满家乐10年老牌公寓的维护细节，证明「时间证明品质」，吸引陪读/买家看重长远保值。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长一开始以为，只要找个离国际学校最近的公寓，每天走几步路就能到，生活就一定很省心。\n\n但在满家乐做地产10年，我发现事情没有那么简单。\n\n其实，光看距离远远不够，房子本身的维护和管理才是最花心思的地方。\n\n第一件事，看公共区域的干净程度。\n走进去大堂和电梯间，如果灯光总是亮着，墙面没有剥落，说明物业一直有在认真打理。\n这样住进去以后，你不用天天催着修东西，省下很多麻烦。\n\n第二件事，看保安和管理团队的日常状态。\n大门口总有人跟你打招呼，车道井井有条，外人进出管得很严。\n这样一家人住在这里，安全感才足够，父母也能更放心。\n\n第三件事，看配套设施的实际使用情况。\n泳池的水清不清澈，网球场和健身房的设备能不能正常用，而不是摆着好看。\n这些细节，决定了一家人在这里的生活品质，住几年都不会觉得旧。\n\n在满家乐做地产10年，我见过很多房子，虽然盖得早，但一直被维护得很好，住起来还是很舒服。\n选房，是选一家人未来几年的生活方式。\n\n以前很多家长只盯着新盘看，结果住进去发现物业跟不上，每天为各种小问题烦恼。\n现在大家更懂得看长远的居住体验，找一个真正有人用心维护的社区。\n\n如果你正准备带着孩子搬来吉隆坡，想找一个适合一家人生活、物业让人省心的房子，可以在评论区留下你的预算和需求，我们一起聊聊。", "tags": "", "bait": false, "type": "Video", "likes": 57, "comments": 8, "er": 2.11, "followers": 3077, "date": "2026-11-13", "url": "https://www.instagram.com/p/DfrzPcFPCEh/", "video": true, "ratio": 0, "score": 2.63, "status": "未处理", "x": 0.6}, {"id": "DgCwuFno29r", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "I’ve always believed that money matters. Especially when you’ve grown up knowing what it’s like to worry about having enough.\n\nBut the older I get, the more I realise that some of the things we spend our lives chasing are far less valuable than what we already have.\n\nAn ordinary dinner with someone you love. A familiar voice asking how your day went. The comfort of knowing someone is waiting for you at home.\n\nWe rarely think of these things as wealth. Not until life reminds us how easily they can be taken away.\n\nFinancial independence has taught me that money can make life easier, but it can’t guarantee the moments that make life worth living.\n\nI hope this story reminds you of what you’re really working so hard for. Swipe through, and save it for a day when you need that reminder. 🤎\n\n{RedDotFIRE, Singapore personal finance, financial independence Singapore, FIRE Singapore, Barista FIRE, early retirement, investing Singapore, building wealth, financial freedom, time freedom, money and h", "transcript": "", "brk": "Hook类型: 身份共鸣与情感痛点直击\n结构: 过去对金钱的执念 → 经历后的觉悟与金钱边界 → 重新定义真正的财富 → 引导珍惜当下与行动\n为什么火: 戳中在大城市拼搏、背负经济压力却忽略生活本质的奋斗者内心，引发深度共鸣与收藏分享。\n改编角度: 结合满家乐陪读家庭为孩子教育奔波的场景，探讨“拼命买大房子”与“陪伴家人”的平衡，切入懂满家乐也懂一家人。", "my": "为了孩子上学搬来吉隆坡，很多人以为最重要的一定是房子买得够大。\n\n在满家乐做地产10年，我一开始也以为，家长找的只是一个高级的社区。\n\n但后来我发现，大家每天真正花时间在意的，其实是那些最平常的生活小事。\n\n第一，每天早上怎样接送。\n学校离得近一点，接送时少塞一会儿车，孩子早上就能多睡一会儿，家长自己也不用那么匆忙。\n\n第二，父母自己的生活圈。\n不管是去常去的那家买杯咖啡，还是在树荫下走一走呼吸新鲜空气，这些日常的节奏能让人找到自己的生活。\n\n第三，一家人在一起的舒适感。\n不管是走路上学的便利，还是安静一点的居住环境，选房其实是在选一家人未来几年的生活方式。\n\n很多家长刚搬来的时候，总想着把所有的条件一次性全部占满。\n\n后来才发现，那些每天下楼就能打声招呼的熟悉笑脸，才是生活里最难得的部分。\n\n选房，是选一家人未来几年的生活方式。\n\n你会加哪一项？评论区告诉我，准备搬来的先收藏这篇。", "tags": "", "bait": false, "type": "Carousel", "likes": 2814, "comments": 31, "er": 2.2, "followers": 129057, "date": "2026-11-22", "url": "https://www.instagram.com/p/DgCwuFno29r/", "video": false, "ratio": 0, "score": 2.25, "status": "未处理", "x": 1.2}, {"id": "Dfwv2Dxo3M6", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "For the longest time, I got so good at putting things off that even when I could afford to say yes, my first instinct was still “maybe next time.”\n\nI left my 9–5 at 31. Learning to enjoy a quiet afternoon without feeling like I should be doing something useful took longer.\n\nIf you’ve ever felt guilty for enjoying the life you’re working so hard to build, swipe. I made this for us. 🤎\n\n{RedDotFIRE, FIRE Singapore, Barista FIRE, financial independence Singapore, early retirement Singapore, investing for beginners Singapore, intentional spending, money mindset, work-life balance}", "transcript": "", "brk": "Hook类型: 身份共鸣与痛点直击\n结构: 习惯拖延的心理反思 → 辞职后的真实生活困境 → 引导有共鸣者滑动获取心理治愈\n为什么火: 精准击中努力工作却无法享受生活的奋斗者内疚心理，引发强烈情感共鸣\n改编角度: 针对满家乐陪读妈妈或奋斗家庭，探讨“为孩子/家庭换了大房子，却不敢好好享受生活”的心理困境", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长刚开始找房子，总觉得一定要挑市中心最贵最新的公寓，才能安顿下来。\n\n其实不是，在满家乐做地产10年，我发现家长真正在意的，常常是每天早上怎样接送，和父母自己的生活圈。\n\n第一点，看每天早上怎样接送。\n选房的时候，要算一下从公寓走到学校要几分钟。\n不用赶着大清早塞车，孩子多睡一会儿，大人也轻松一点。\n走路上学的便利，住过的人才知道有多省心。\n\n第二点，看父母自己的生活圈。\n屋子附近有没有常去的那家咖啡，有没有树荫下能走一走的步道。\n早上呼吸新鲜空气，想动就能动，网球普拉提都在附近。\n父母自己的生活舒心了，一家人的日子才真正过得好。\n\n第三点，看是不是一家人真正需要的生活方式。\n如果每天搭LRT或MRT通勤，吉隆坡其他区域也许更适合。\n满家乐不一定适合所有人，但懂满家乐，也懂一家人。\n\n以前很多家长刚搬来时，只盯着地图看离学校几公里，每天花大把时间在路上接送。\n看房时多看一眼周边的生活氛围，搬来以后每天早上才有熟悉的笑脸，总有人跟你打招呼。\n\n如果你正准备带着孩子搬来吉隆坡，想找一个适合一家人生活的地方。\n点我的主页联系我，告诉我你为什么搬来和孩子的学校，我来帮你推荐。", "tags": "", "bait": false, "type": "Carousel", "likes": 2542, "comments": 15, "er": 1.98, "followers": 129057, "date": "2026-11-15", "url": "https://www.instagram.com/p/Dfwv2Dxo3M6/", "video": false, "ratio": 0, "score": 2.0, "status": "未处理", "x": 1.1}, {"id": "DgUzCYYI297", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "A wedding is supposed to be one of the happiest days of your life. Yet somewhere between the guest lists, family expectations and endless quotations, it can become something you’re more stressed about than excited for.\n\nAnd I understand why. For many Singaporean families, a wedding isn’t just about the couple. It’s also a chance for parents to celebrate a moment they’ve spent decades looking forward to.\n\nThis post was inspired by my cousin, who chose a simple solemnisation instead of a traditional wedding banquet.\n\nThere’s nothing wrong with having a grand celebration if it’s something you genuinely want and can afford. But sometimes, it’s worth asking whether we’re spending for the memories we’ll treasure, or the expectations we’re afraid to disappoint.\n\nBecause the wedding is one day. And the life you build together is everything that comes after. 🤎\n\nSwipe through, and save this for anyone planning a wedding or thinking about what really matters.\n\n{RedDotFIRE, Singapore wedding costs", "transcript": "", "brk": "Hook类型: 痛点直击\n结构: 婚礼压力现状 → 拆解家庭期望与金钱冲突 → 引出表弟极简仪式 → 核心反思与价值观升华\n为什么火: 精准戳中年轻人面对传统婚礼期望与现实压力内耗的共鸣，引发深度讨论。\n改编角度: 针对满家乐陪读家庭或买房者，探讨为了孩子上学和生活空间搬家时，如何平衡长辈意见与真正适合一家的居住选择。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长以为，只要挑一间离国际学校最近的公寓，每天接送就会最轻松。\n\n在满家乐做地产10年，我发现事情没有那么简单。\n\n选房不只是看地图上的直线距离，还要看早上的车流、小路怎么走，还有父母自己的生活圈。\n\n第一点，看每天早上怎样接送。\n\n有些公寓看起来离学校很近，但刚好卡在早高峰的转弯位，接送一次要花不少时间。\n\n第二点，看父母自己的生活圈。\n\n送完孩子去学校以后，父母步行能不能买杯好咖啡，或者去树荫下走一走。\n\n第三点，看居住环境和空间。\n\n有些家庭喜欢走路上学的便利，有些家庭想要安静一点的居住环境，还有些家庭需要更大的家庭生活空间。\n\n选房，是一家人未来几年的生活方式。\n\n以前很多家长带着孩子刚搬来时，只盯着地图看距离，结果每天接送和买菜都很不方便。\n\n后来大家懂得了看生活圈，每天送完孩子还能喝杯咖啡，一家人的日子才真正过顺了。\n\n如果你正准备搬来满家乐，想看看适合一家人生活的房子，可以找我聊聊。\n\n我是Cindy，在满家乐做房地产10年，服务过1500+位客户。\n\n我会先了解你为什么搬来、孩子读哪间学校、预算多少，再推荐适合的区域和公寓。\n\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 2401, "comments": 39, "er": 1.89, "followers": 129057, "date": "2026-11-29", "url": "https://www.instagram.com/p/DgUzCYYI297/", "video": false, "ratio": 0, "score": 1.95, "status": "未处理", "x": 1.0}, {"id": "DgFVZE6o4Q3", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "Most people think building wealth is about finding the perfect investment or making more money. I used to think that too. Over time, I realised it’s often the small financial decisions we repeat every day that quietly shape our future.\n\nFinancial freedom isn’t built through a few brilliant decisions. It’s built by having a few simple rules you refuse to break, even when nobody is watching.\n\nI retired from my 9-to-5 at 31 with a $1M+ portfolio, and these are still the money rules I live by today.\n\nLife feels different when your money decisions become more intentional. You spend with less guilt, save with more purpose, and slowly realise you’re building something far more valuable than wealth. You’re building options.\n\nI hope this is the guide I wish someone had shared with me when I was starting out. If it helps, save it for later or send it to someone who’s building towards financial freedom too. 🤎\n\n{singapore investing, singapore personal finance, singapore financial independence, FIR", "transcript": "", "brk": "Hook类型: 身份共鸣+反常识\n结构: 否定常见认知 → 给出核心金句 → 给出个人成果与底气 → 升华价值呼吁行动\n为什么火: 用31岁退休的真实背书打破“暴富才叫财富”的迷思，直击都市人对日常财务焦虑的痛点。\n改编角度: 针对满家乐陪读妈妈或买家，用“买对一套房不仅是买资产，而是为孩子和家庭买下生活选择权”切入。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n在满家乐做地产10年，我发现大家搬来时，总以为只要找到最贵的房子，或者离国际学校最近的公寓，生活就会一切顺利。\n其实不是，陪读家庭真正每天面对的，是那些看似微小但每天都要经历的生活细节。\n选房子时，大家常常会陷入纠结，不知道该怎么取舍。\n第一件事，是每天早上的接送。\n每天早上怎样接送，直接决定了你这一天的节奏。\n如果离学校太远，或者交通不顺，大人和孩子都会很累。\n选一套走路上学方便的房子，早上不用赶时间，大家的心情都会好很多。\n第二件事，是父母自己的生活圈。\n搬来这里不只是为了孩子，父母也需要有自己的生活。\n附近要有常去的咖啡馆，有树荫下可以散步的地方，还有买菜方便的超市。\n这样你才有自己的空间，生活才不会只有接送孩子。\n第三件事，是居住环境的安静和空间。\n如果每天要搭LRT或MRT通勤，吉隆坡其他区域也许更适合。\n但在满家乐，大家更看重安静的居住环境，和更大的家庭生活空间。\n选房，是选一家人未来几年的生活方式。\n你不愿意妥协的是哪一个？\nA. 走路上学的便利\nB. 安静一点的居住环境\nC. 更大的家庭生活空间\n评论区告诉我，准备搬来的先收藏这篇。\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 2354, "comments": 28, "er": 1.85, "followers": 129057, "date": "2026-11-23", "url": "https://www.instagram.com/p/DgFVZE6o4Q3/", "video": false, "ratio": 0, "score": 1.89, "status": "未处理", "x": 1.0}, {"id": "DgFOC2YvMwD", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "thealexisquek", "caption": "[UNIT OPTIONED OUT] SkyParc @ Dawson, Unblocked Greenery View 3-RM Flat🏠 \n\n✅ High Floor, Corner Unit\n✅ Wet + Dry Kitchen Set Up\n✅ Unblocked Greenery Views \n✅ Minimalistic Design\n\n#realestatetiktok #sgrealestate #sgproperty #housetour #hometour", "transcript": "This amazing view is yours for less than $1 million. We're welcome to the stunning through and flat in Sky Park at Dawson, where one of the newest MWB classes in Queenstown. And this unit is on a high floor so we get this amazing unblocked view of the greenery for you to come home to every day. Now aside from the stunning views, the sellers have kept the design of the home cleaner and simple with shades of white, browns and boots. And there are also minimal built-ins which makes it easy for you to further customize this space. Now my favorite part of this home is the kitchen because there is a dry and wet kitchen setup. So over here in the dry area you have an island counter with tons of storage space and it also doubles up as a dining area. There's also the sink and at the back here this is your main cooking zone with a two hop stove. On my left this is where you'll do your laundry and you also get to enjoy the amazing views of your neighborhood. And now on to the bedrooms. So this home is in a dumbbell layout. We have a common bedroom on one end and a master bedroom on the other. Similar to the entire theme of the home, the room is kept simple with a minimal built-ins and it has a full-length window so that you can enjoy the amazing greenery views. Finally here we are in the master bedroom. It comes with its very own attached bath. There's also full-height built-in wardrobes and the very same amazing greenery views.", "brk": "Hook类型: 痛点直击+利益诱惑（价格低于预期+绝佳景观）\n结构: 黄金视野Hook → 户型与简约设计亮点 → 厨房与卧室深度带看 → 总结收尾\n为什么火: 用高性价比和无遮挡绿景直击买家对改善生活品质的渴望，干练高效。\n改编角度: 针对满家乐陪读家庭，拍摄满家乐高层无遮挡景观房，强调适合一家人的实用空间。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长觉得，要找个好房子给孩子住，必须看遍满家乐每一个全新的公寓，挑最贵最高档的楼盘。\n\n其实不是，在满家乐做地产10年，我发现家长真正在意的，常常是每天早上怎样接送，和父母自己的生活圈。\n\n选房，是选一家人未来几年的生活方式。\n如果每天搭LRT/MRT通勤，吉隆坡其他区域也许更适合。\n如果决定留在这里，我们要看的，是怎样找到适合一家人生活的地方。\n\n在满家乐做地产10年，有几件事，我知道不用担心。\n\n第一件事，每天早上怎样接送。\n每天早上送孩子去国际学校，我们要看的是路上花多少时间。\n选离学校近一点的公寓，走路或者开车几分钟就到。\n这样大人不用一大早塞在路上，孩子也能多睡一会。\n\n第二件事，父母自己的生活圈。\n住在这里，楼下就有常去的那家咖啡馆。\n早上送完孩子，顺便买杯咖啡，或者在树荫下走一走。\n买菜很方便，新鲜的、进口的，都在附近。\n\n第三件事，想动就能动。\n网球、普拉提、瑜伽，或者去按摩放松一下。\n总有一家想去的，也还有很多没吃过。\n熟悉的笑脸，总有人跟你打招呼。\n\n在满家乐做地产10年，服务过1500+客户。\n帮外籍家庭和陪读家庭找到适合一家人生活的房子。\n也帮业主找租客，人在国外的业主也可以交给我跟进。\n\n以前很多家长带着孩子刚搬来吉隆坡，自己找房看房，常常不知道该选哪一个区域。\n看完这个，你会发现，选房不只是看房子本身，而是看一家人在这里的生活能不能过得舒服。\n\n懂满家乐，也懂一家人。\n如果你准备搬来，或者正在找房子，先了解为什么搬来、孩子读哪间学校、预算多少。\n联系我，我来带你看看适合的房子。", "tags": "realestatetiktok, sgrealestate, sgproperty, housetour, hometour", "bait": false, "type": "Video", "likes": 325, "comments": 20, "er": 1.57, "followers": 21982, "date": "2026-11-23", "url": "https://www.instagram.com/p/DgFOC2YvMwD/", "video": true, "ratio": 0, "score": 1.75, "status": "未处理", "x": 0.6}, {"id": "DgkSHAEo-BW", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "For a long time, I thought getting better with money meant learning how to make more of it.\n\nBut the older I get, the more I realise wealth is shaped by what happens after the money arrives. What you keep private. What you choose not to spend. What you build so one bad month or one unexpected expense doesn’t get to control your life.\n\nI left my 9-to-5 at 31 after reaching my FIRE number of $1 million. Looking back, the biggest change wasn’t feeling richer. It was feeling less dependent.\n\nLess dependent on one salary. Less pressure to prove anything. More freedom to choose how I spend my time, without worrying about my next paycheque.\n\nThis carousel brings together 7 money rules I wish I’d understood much earlier. If you’re building towards that same kind of freedom, swipe through and save the ones you want to come back to. 🤎\n\n{Singapore personal finance, Singapore FIRE, financial independence Singapore, retire early Singapore, FIRE movement, Barista FIRE, money rules, wealth building, ", "transcript": "", "brk": "Hook类型: 痛点直击 / 认知反差\n结构: 过去错误认知 → 醒悟核心转变 → 离职自由现状 → 给出行动号召引出干货\n为什么火: 戳中打工人对财富的终极迷茫，用真实FIRE经历和情绪共鸣替代枯燥理财说教。\n改编角度: 结合陪读家庭选房痛点，探讨在满家乐买房不是比谁预算高，而是看住得是否长久安心。", "my": "在满家乐做地产10年，我发现大家买房时最常踩的坑，其实不是预算不够。\n\n很多家长搬来吉隆坡时，总觉得只要选到名气最大的国际学校，或者买下离校门口最近的新盘，全家人的生活自然就会变好。\n\n但后来我陪过1,500+个家庭走过这一步，我发现真正决定你住得舒不舒服的，往往是房子交钥匙之后的生活细节。\n\n第一件事，每天早上怎样接送。\n选房的时候不能只看地图上的直线距离。\n你要去走走看早上的车流和人行道。\n选对路线，每天接送孩子才不会变成全家人的压力。\n\n第二件事，父母自己的生活圈。\n家长把大部分心思放在孩子身上。\n但其实爸爸妈妈也需要有常去买咖啡的地方，还有散步的树荫。\n生活圈顺了，搬到一个新地方才不会觉得孤单。\n\n第三件事，日常买菜和出门动一动是不是方便。\n新鲜的食材和进口的日常用品是不是就在附近。\n想打网球或者做瑜伽的时候，下楼走几步就能到。\n这些日常的小事，才是一家人每天都要面对的生活。\n\n选房，是选一家人未来几年的生活方式。\n如果你也准备搬来满家乐，先了解为什么搬来、孩子读哪间学校、预算多少，再去看房。\n在评论区告诉我，走路上学的便利、安静的居住环境、更大的家庭生活空间，你不愿意妥协的是哪一个？\n准备搬来的先收藏这篇。", "tags": "", "bait": false, "type": "Carousel", "likes": 1971, "comments": 13, "er": 1.54, "followers": 129057, "date": "2026-12-05", "url": "https://www.instagram.com/p/DgkSHAEo-BW/", "video": false, "ratio": 0, "score": 1.56, "status": "未处理", "x": 0.8}, {"id": "DghsffxIwWr", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "I think it’s human nature to look at what other people have and wonder why we aren’t further ahead.\n\nA better job. A bigger home. A life that seems a little easier than ours.\n\nBut something I’ve come to appreciate over the years is how much of our lives depends on circumstances we never got to choose.\n\nI grew up in a family where money was tight, and reaching financial independence at 31 changed my life in ways I’m still grateful for. But I also recognise how fortunate I’ve been to have the opportunities that made it possible.\n\nWarren Buffett shared a thought experiment in 1998 that puts this into perspective. I’ve adapted it into a little story, and I hope it makes you pause the way it made me pause.\n\nPerhaps being wealthy isn’t just about having more. It’s also about recognising how much we’d never want to lose. 🤎\n\nSwipe through, and save this for a day when you need a little perspective. 🫶🏻\n\n{RedDotFIRE, Warren Buffett, Warren Buffett wisdom, ovarian lottery, Warren Buffett life les", "transcript": "", "brk": "Hook类型: 身份共鸣与痛点直击\n结构: 嫉妒他人现状 → 揭示命运偶然性 → 引用巴菲特思想实验 → 呼吁珍惜现有财富\n为什么火: 击中当代人爱比较的焦虑，用“卵巢彩票”视角重塑财富认知，引发情感共鸣与收藏\n改编角度: 针对陪读妈妈“搬来满家乐是否值得”的纠结，借环境与机遇的偶然性，凸显选对十年经验向导的安稳与感恩", "my": "为了孩子上学搬来吉隆坡，很多人以为选房就是看离国际学校有多近。\n\n很多家长一开始都觉得，只要预算够高，挑个最大的新盘，或者离校门口最近的那栋楼，全家人的生活就稳了。\n\n但在满家乐做地产10年，我带过1,500多组客户，我发现事情其实没那么简单。\n\n选房子，从来不是挑一个离学校最近的建筑，而是选一家人未来几年的生活方式。\n\n第一件事，每天早上的接送。\n看着地图觉得只有两公里，但如果刚好卡在早高峰的车流里，每天接送就会变成一场消耗战。\n找一个走路或者顺畅车程就能到学校的位置，每天少堵二十分钟，全家人的心情都不一样。\n\n第二件事，父母自己的生活圈。\n很多家长把全部心思放在孩子身上，忽略了自己每天出门能不能买到一杯好咖啡，能不能在树荫下散步，或者找个地方运动放松。\n父母自己过得舒服，这个家才能真正安顿下来。\n\n第三件事，居住空间的平衡。\n预算永远是有限的，要在走路的便利、安静的环境和更大的家庭空间之间做取舍。\n盲目追求大或者盲目追求近，最后住进去才发现并不适合自己的一家人。\n\n在满家乐做房地产10年，我看过太多家庭搬来这里。\n有的家庭为了孩子上学，一开始只盯着学校旁边的楼盘，结果发现周边买个菜都要开车很久，最后还是重新调整。\n也有的家庭一开始拿不定主意，我们坐下来慢慢聊，弄清楚孩子读哪间学校、平时习惯怎么过、预算在哪里，最后才找到那个真正住得舒服的家。\n\n如果你最近也准备带孩子搬来吉隆坡，或者正在看满家乐的房子。\n别急着自己瞎找。\n先花几分钟跟我聊聊，告诉我你们为什么搬来、孩子读哪间学校、预算多少。\n我来帮你挑适合的区域和公寓。\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 1749, "comments": 26, "er": 1.38, "followers": 129057, "date": "2026-12-04", "url": "https://www.instagram.com/p/DghsffxIwWr/", "video": false, "ratio": 0, "score": 1.42, "status": "未处理", "x": 0.8}, {"id": "DgKeRS5kxwa", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "Sometimes, it feels like we’re doing everything right with our money, yet somehow falling behind.\n\nWe cook at home, look for discounts, and try to save wherever we can. But groceries keep getting more expensive.\n\nMei’s story is a reminder that sometimes, the answer isn’t to cut back even more. It’s to see whether the money we’ve already saved could be working harder for us.\n\nHere’s what Longbridge Singapore is offering:\n\n💰 8.8% p.a. interest boost# for 90 days on eligible Cash Plus holdings up to S$10,000, worth up to approximately S$217 in bonus interest. Minimum qualifying net deposit: S$2,000 by 30 November 2026.\n\n🔥 Extra S$30 in Anthropic stock rewards* for eligible new clients who deposit more than S$500 and maintain it for 10 days. Limited-time flash deal!\n\n📈 Up to S$1,300 in NVIDIA stock rewards*, subject to qualifying requirements.\n\n✨ Lifetime S$0 commission^ for SG, HK and US markets.\nEven existing Longbridge users may qualify for the interest boost if they’ve never deposited ", "transcript": "", "brk": "Hook类型: 痛点直击\n结构: 财务焦虑共鸣 → 真实故事带入 → 产品限时福利 → 评论区留暗号\n为什么火: 精准切中省钱却越过越穷的中产痛点，配合诱人福利与简单互动门槛引发大量评论\n改编角度: 针对想在满家乐买房或陪读的家庭，直击房租不断上涨、省钱不如让资金合理配置的痛点，引导评论区留数字拿资料", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长以为，只要预算给得足够高，就一定能买到最完美、最省心的房子。\n\n在满家乐做地产10年，我发现事情其实没那么简单。\n\n买房不是在挑数字最高的那套，而是要看一家人每天的真实生活。\n\n第一件事，看每天早上怎样接送。\n走路上学的便利，能省下多少堵车时间，家长心里最清楚。\n如果每天赶着送孩子，离学校太远真的会崩溃。\n\n第二件事，看父母自己的生活圈。\n咖啡香不香，买菜方不方便，有没有地方运动放松。\n父母在这里过得舒服，这个家才有烟火气。\n\n第三件事，看通勤方式。\n如果每天需要搭LRT或MRT去别的地方上班，吉隆坡其他区域也许更适合你。\n不用盲目跟风，适合自己的才是最好的。\n\n选房，是选一家人未来几年的生活方式。\n\n你想了解满家乐的房子，或者不知道该怎么选区域，随时来找我聊聊。\n\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 298, "comments": 495, "er": 0.61, "followers": 129057, "date": "2026-11-25", "url": "https://www.instagram.com/p/DgKeRS5kxwa/", "video": false, "ratio": 0, "score": 1.38, "status": "未处理", "x": 0.7}, {"id": "Df9Ushzo30L", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "I used to think that if I worked hard enough, there would eventually come a day when I could finally slow down and enjoy life.\n\nBut the longer I spent in the corporate grind, the more I wondered whether I was postponing the very things I was working so hard for.\n\nReaching financial independence at 31 gave me something I hadn’t fully appreciated before. Not just financial security, but the ability to be present for moments I once had to squeeze into an already crowded calendar.\n\nI still believe in saving, investing, and planning for tomorrow. But I’ve learned that the future deserves our preparation, not our entire lives.\n\nThere’s a passage I once read that changed how I think about all of this. I wish I’d understood its message a little earlier.\n\nI hope these few slides give you something worth carrying into your weekend. 🤎\n\n{RedDotFIRE, financial independence Singapore, FIRE Singapore, Barista FIRE, early retirement Singapore, retired at 31, investing Singapore, wealth building, perso", "transcript": "", "brk": "Hook类型: 身份共鸣与痛点直击\n结构: 拼搏盲点 → 觉醒转折 → 核心领悟 → 温暖结语\n为什么火: 直击职场人“推迟享受生活”的普遍焦虑，引发强烈情感共鸣。\n改编角度: 针对满家乐陪读妈妈或高压家庭，从“牺牲当下陪孩子”切入，宣传满家乐兼顾生活与陪伴的居住环境。", "my": "为了孩子上学搬来吉隆坡，我以为只要挑一间离国际学校最近的公寓，就能一劳永逸。\n\n但我带过1500多位客户之后，我发现很多家长每天赶着接送，反而把生活过得像打仗一样。\n\n我们以为搬来这里是为了更好的生活，却常常把最宝贵的时间，全耗在路上和琐事里。\n\n在满家乐做地产10年，我陪很多家庭重新安顿下来，发现真正让生活变轻松的，其实是这三件事。\n\n第一件是每天早上的接送。\n选房的时候，要想清楚是走路送孩子上学更省心，还是开车送更方便。\n不要把时间全浪费在塞车上。\n这样做能让全家人早上多睡半小时，出门不再手忙脚乱。\n\n第二件是父母自己的生活圈。\n住下来之后，楼下要有常去的咖啡馆，要有树荫下能走一走的步道。\n父母有自己的空间和节奏，照顾孩子才不会觉得紧绷。\n生活不是只有接送，还有你自己的日常。\n\n第三件是买菜和运动的便利。\n新鲜的蔬菜、想买的日常用品，出门走几步就在附近。\n想动的时候，网球场或者普拉提就在楼下。\n不用大老远跑出门，省下的时间都是留给自己和家人的。\n\n选房，从来不只是看房子本身，而是选一家人未来几年的生活方式。\n\n以前很多家长为了挑房子跑遍整个吉隆坡，最后发现离学校近了，生活却很不方便。\n现在大家懂得看重生活圈的距离，每天出门买杯咖啡，送完孩子还能在树荫下走一走。\n\n如果你也准备带孩子搬来吉隆坡，对选房还有拿不准的地方，可以在评论区留言。", "tags": "", "bait": false, "type": "Carousel", "likes": 1646, "comments": 19, "er": 1.29, "followers": 129057, "date": "2026-11-20", "url": "https://www.instagram.com/p/Df9Ushzo30L/", "video": false, "ratio": 0, "score": 1.32, "status": "未处理", "x": 0.7}, {"id": "DgcgzzTI4Jc", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "A little over a year ago, I stepped away from a life that looked right on paper but never fully felt like mine. For years, I gave my best hours to work, thinking that was just how life was supposed to be. Busy became normal. Tired became expected.\n\nWhat I didn’t realise was the real cost. Not just time, but presence. Being there, but not really there. Always thinking about the next task, the next deadline, the next thing.\n\nSo I made a quiet decision. I kept my lifestyle simple, invested consistently, and slowly built a way out. Nothing dramatic. Just small, repeated choices over time. Eventually, I reached financial independence and retired from my 9-to-5 at 31.\n\nAnd when I finally stepped away, the change wasn’t loud. It was subtle. Slow mornings. Space to think. Time to move, to travel, to reconnect with what actually matters.\n\nA year later, I’m still learning how to slow down. But I’m grateful that I finally have the freedom to.\n\nIt’s not about doing more. It’s about having the spac", "transcript": "", "brk": "Hook类型: 身份共鸣与生活方式反思\n结构: 厌倦纸面完美的生活(A) → 默默坚持简单生活与投资实现财务自由(B) → 享受慢节奏与真正属于自己的生活(C)\n为什么火: 直击都市白领长期高压、忙碌却失去生活本质的普遍痛点，引发强烈的情感共鸣。\n改编角度: 针对满家乐陪读妈妈或高净值买家，讲讲她们为了孩子搬来吉隆坡后，如何通过资产配置或换到更舒适的房子，找回生活的松弛感与空间。", "my": "在满家乐做地产10年，很多家长以为陪孩子读书，一定要牺牲自己的生活。\n\n大家以为，搬到吉隆坡之后，每天就是围着学校和厨房转，累是理所当然的。\n\n其实不是这样的，真正让你觉得辛苦的，是没有挑对适合一家人的生活圈。\n\n在满家乐，有几件事其实可以很简单。\n\n第一件事，每天早上怎样接送。\n\n住在步行能到学校的公寓，早上不用慌慌张张赶早高峰。\n\n多走几步路，省下来的是全家人的好心情。\n\n第二件事，父母自己的生活圈。\n\n送完孩子去上学，转身就能在树荫下走一走，或者去喝一杯好咖啡。\n\n留给自己一点安静的空间，脑袋也跟着清醒过来。\n\n第三件事，买菜和日常生活都在附近。\n\n新鲜的、进口的，下楼走两步就能买到。\n\n想动就能动，网球、普拉提或者瑜伽，随时都能安排上。\n\n以前带过不少家长，刚搬来的时候每天都在赶时间，把自己弄得很累。\n\n后来学会看重一家人的生活方式，每天早上送完孩子还能喝咖啡，生活才真的慢了下来。\n\n如果你也准备带着孩子搬来吉隆坡，想找一个适合一家人生活的地方。\n\n点我的主页联系我，先聊聊你为什么搬来和孩子读哪间学校，我来帮你推荐。", "tags": "", "bait": false, "type": "Carousel", "likes": 1573, "comments": 37, "er": 1.25, "followers": 129057, "date": "2026-12-02", "url": "https://www.instagram.com/p/DgcgzzTI4Jc/", "video": false, "ratio": 0, "score": 1.3, "status": "未处理", "x": 0.7}, {"id": "Dgm0jB_o6fN", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "For a long time, I thought one of the best ways to love my parents was to earn enough that they would never have to worry about money again.\n\nAnd I still believe there’s something meaningful about being able to provide for the people who once provided for us.\n\nBut the older I get, the more I realise that our parents are growing older while we’re busy building the future we want to give them. Sometimes, the things they’re hoping for are much simpler than we imagine.\n\nOne of the biggest reasons I pursued financial independence and retired from my 9-to-5 at 31 was to have more time for my family. These days, I’m grateful for the ordinary dinners I no longer have to rush through.\n\nI wanted to share this story because I think many of us are trying our best to be good children, even when work leaves us with very little of ourselves to give.\n\nWe spend so much of our lives trying to give our parents a better future, sometimes forgetting that they want us to be part of their present. 🤎\n\nIf this", "transcript": "", "brk": "Hook类型: 身份共鸣与情感痛点\n结构: 以为给钱就是孝顺 → 意识到父母在变老而自己太忙 → 追求财务自由的初衷是换取陪伴 → 呼吁珍惜当下\n为什么火: 精准击中异乡奋斗或职场人“想尽孝却没时间”的普遍愧疚感与情感软肋\n改编角度: 针对满家乐陪读妈妈或海外业主，讲为了孩子教育/资产配置来到吉隆坡，别让忙碌错过陪伴家人的日常。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多家长刚开始找房子，总觉得一定要买离国际学校最近的公寓，每天走两步路就能到，才算对得起孩子的教育。\n\n但在满家乐做地产10年，我发现家长真正在意的，其实是每天早上接送是不是顺路，父母自己有没有散步和喝咖啡的生活圈。\n\n选房，不只是看地图上的距离，更是选一家人未来几年的生活方式。\n\n第一点，看每天早上怎样接送。\n选一个上下学不用在车里堵太久的路线，孩子少起一个小时，大人早上也能多喝一杯热咖啡，不用每天像打仗一样赶时间。\n\n第二点，看父母自己的生活圈。\n陪读的日子很长，除了照顾孩子，家长自己也需要有树荫下走一走的地方，想买新鲜菜或者进口食材的时候，出门走几步就能买到。\n\n第三点，看居住环境是不是适合一家人。\n如果每天都要搭LRT或MRT通勤，吉隆坡其他区域也许更适合，但如果想在满家乐过得舒服，安静的居住环境和足够的空间更重要。\n\n以前很多家长为了找学校附近的房子，看了很多地方，最后发现生活很不方便，每天都过得很累。\n\n后来换了思路，先了解为什么搬来、孩子读哪间学校、预算多少，再来挑选适合全家人的房子，生活就变得轻松很多。\n\n如果你也准备带着孩子搬来吉隆坡，不知道怎么选区域，可以联系我聊聊。\n\n懂满家乐，也懂一家人。", "tags": "", "bait": false, "type": "Carousel", "likes": 1540, "comments": 37, "er": 1.22, "followers": 129057, "date": "2026-12-06", "url": "https://www.instagram.com/p/Dgm0jB_o6fN/", "video": false, "ratio": 0, "score": 1.28, "status": "未处理", "x": 0.7}, {"id": "DgSQqHvI877", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "reddotfire", "caption": "I used to think retirement was something I’d only get to enjoy in my 60s.\n\nWork hard for decades, save what I could, and hopefully have enough time and energy left to enjoy life afterwards.\n\nBut when I discovered financial independence in my 20s, I started wondering whether there was another way.\n\nI began investing in 2019 and eventually reached my first $1M at 31. What surprised me most wasn’t the money, but how different life felt when I no longer depended on a monthly salary.\n\nI still enjoy working on things that matter to me. I just have more freedom to decide what deserves my time.\n\nAnd perhaps that’s the real beauty of financial independence. Not necessarily retiring early, but having the choice to live differently. 🤎\n\nI’ve put together the simple steps that helped me get there. It’s what I wish someone had shown me when I first started.\n\nSwipe through, and save this as a starting point for your own journey.\n\n{RedDotFIRE, how to retire early Singapore, early retirement Singapore,", "transcript": "", "brk": "Hook类型: 身份共鸣与反常识生活方式\n结构: 打破传统退休认知 → 分享20多岁实现财务独立的个人转折点 → 阐述财富带来的真正自由与选择权\n为什么火: 用“31岁存到1M”的真实成果打破常规，重新定义退休不是不工作，而是拥有掌控时间的自由。\n改编角度: 针对满家乐陪读妈妈或高净值买家，讲讲“不必等老，30多岁就能在这里过上既顾家又拥有资产自由的生活”的选房逻辑。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n我以前总觉得，帮家长找房子只要看离国际学校几步路，或者挑租金最划算的公寓就行。\n拼命找房、带看、谈价格，总希望能帮家长快点把事情定下来。\n但在满家乐做地产10年，我发现事情根本不是这样。\n选房不是为了应付开学，而是选一家人未来几年的生活方式。\n家长真正在意的，常常是这几件事。\n第一件，每天早上怎样接送。\n选一套走路上学方便的公寓，不用每天清晨塞在车流里。\n大人省心，孩子也能多睡一会儿。\n第二件，父母自己的生活圈。\n咖啡馆、超市、网球场都在附近。\n送完孩子回来，自己还能在树荫下走一走，喝一杯好咖啡。\n第三件，如果每天搭LRT或者MRT通勤，吉隆坡其他区域也许更适合。\n满家乐不一定适合所有人，适合一家人生活才最重要。\n服务过1500位客户之后，我发现很多家长一开始只想找个地方落脚。\n看了一圈才发现，真正能让生活慢下来的，是离学校近、买菜方便、出门有人打招呼的日常。\n你想找什么样的生活方式呢。\n准备搬来的先收藏这篇。\n评论区告诉我，你最看重的是哪一件。", "tags": "", "bait": false, "type": "Carousel", "likes": 1563, "comments": 24, "er": 1.23, "followers": 129057, "date": "2026-11-28", "url": "https://www.instagram.com/p/DgSQqHvI877/", "video": false, "ratio": 0, "score": 1.27, "status": "未处理", "x": 0.7}, {"id": "DegqR9AxUSN", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "thealexisquek", "caption": "Stay in Upper Bukit Timah for less than $1.5M ♥️\n\n#realestatetiktok #sgrealestate #sgproperty #housetour #hometour", "transcript": "This upper bouquet team at home is yours for just 1.48 million. Welcome to this 2-bed 2-bump home, 743 sqft comfortably under the 1.5 million dollar quantum. We're near the MRT, Q-minities and within 2km to Pei Hua. Here are 5 things I really like about this unit. Number 1, the large greenery. So this unit is greenery facing and we have a really nice sized balcony perfect for an outdoor dining set or storage space. Number 2, this unit is really well maintained. So the renovations are palatable and tasteful so you don't have to spend more money and you can move right in. Number 3, look at this kitchen. You get a proper U-shape kitchen with good countertop space and room to prep, cook and move around. Number 4, bathrooms. Both bathrooms have windows so this is good for buyers who desire natural ventilation. Number 5, the bedrooms. So both bedrooms have full-length windows so you get plenty of natural light and you can enjoy the greenery view. So if you've been looking for a 2-barroom unit here in Apabukitima, this is the one to check out.", "brk": "Hook类型: 价格+地段红利痛点直击\n结构: 亮出价格痛点 → 报户型地段与核心优势 → 盘点5个核心亮点 → 给出看房行动号召\n为什么火: 用极具吸引力的总价切入热门地段，并用5个极具说服力的居住痛点（绿化、免装修、U厨、卫浴通风、采光）快速建立价值。\n改编角度: 拍摄满家乐热门两房公寓，主打「总价适中+国际学校/商场步行距离+拎包入住」，列举5个陪读家庭最在意的生活细节。", "my": "在满家乐做地产10年，有几件事，我知道不用担心。\n\n很多准备搬来吉隆坡的家长觉得，选房一定要选最新、最贵的楼盘，或者离学校近到走两步就能到。\n\n其实不是。选房，是选一家人未来几年的生活方式。\n\n在满家乐做地产10年，有几件事，我知道不用担心。\n\n第一件事，每天早上怎样接送。满家乐的国际学校都在附近，早上出门不用绕太远，看着孩子进校门，家长也省心。\n\n第二件事，父母自己的生活圈。早上送完孩子，转角就能喝到一杯好咖啡，或者去树荫下走一走，呼吸新鲜空气，脑袋也清醒。\n\n第三件事，想买菜随时都在附近。新鲜的、进口的，都在家门口，买完菜还能顺便去网球或者普拉提动一动。\n\n以前带外籍家庭看房，大家常常担心买完房子生活不方便，或者找不到适合一家人走走的地方。\n\n现在懂了满家乐，找一套适合一家人生活的房子，其实不用把时间都浪费在路上。\n\n我是Cindy，在满家乐做房地产10年，服务过1,500+客户。\n\n如果你正准备搬来吉隆坡，想找适合一家人生活的房子，在评论区留个数字5，我把满家乐5房的资料发给你。", "tags": "realestatetiktok, sgrealestate, sgproperty, housetour, hometour", "bait": false, "type": "Video", "likes": 158, "comments": 36, "er": 0.88, "followers": 21982, "date": "2026-10-15", "url": "https://www.instagram.com/p/DegqR9AxUSN/", "video": true, "ratio": 0, "score": 1.21, "status": "未处理", "x": 0.4}, {"id": "DfWsLeUPmle", "tracker": "CINDY REFERENCE DASHBOARD 竞对", "competitor": "thealexisquek", "caption": "Stunning High Floor 2 Bedder in River Valley ✨\n\n✅ Well-renovated\n✅ Super High Floor\n✅ Short walk to Great World MRT\n\n#realestatetiktok #sgrealestate #sgproperty #housetour #hometour", "transcript": "", "brk": "Hook类型: 视觉高光与核心优势直击\n结构: 高空美景展示 → 核心配套盘点 → 互动引导预约\n为什么火: 高空靓景搭配精装修直击追求生活品质买家的痛点。\n改编角度: 结合满家乐高层公寓与步行到国际学校的便利性，拍一段10年老经纪带看家庭实用房的实景短视频。", "my": "为了孩子上学搬来吉隆坡，选房不只是看离学校多近。\n\n很多人以为，只要挑一套最高层、风景最好、离地铁站最近的公寓，一家人住下来就一定舒服。\n\n在满家乐做地产10年，我发现事情没有那么简单。\n\n选房，是选一家人未来几年的生活方式，高层和风景只是其中一部分。\n\n第一，每天早上怎样接送。\n房子离学校近不近，直接决定了你每天早上几点要出门。\n如果走路就能送孩子去上学，大人不用每天早起赶早高峰，省下的时间刚好可以喝一杯咖啡。\n\n第二，父母自己的生活圈。\n买房不只是看室内装修有多漂亮，还要看楼下有没有常去的那家咖啡馆。\n周末想买新鲜食材或者进口水果，步行范围内有没有地方能买到，这些才是每天都要面对的日常。\n\n第三，如果每天搭LRT/MRT通勤，吉隆坡其他区域也许更适合。\n满家乐有它独特的生活节奏，这里有树荫下走一走的小路，也有想动就能动网球场和普拉提。\n如果你的工作需要每天搭乘公共交通通勤，看房时就要认真想想，这里是不是最方便的选择。\n\n以前很多家长带着孩子刚搬来时，只盯着房子的楼层高不高、装修好不好，结果住进来才发现每天接送很不方便。\n\n现在懂得了先看一家人的生活圈，再决定住哪一栋，每天过得顺心很多。\n\n如果你正准备搬来吉隆坡，不知道该怎么选区域和公寓。\n可以先联系我，告诉我你为什么搬来、孩子读哪间学校、还有预算多少。\n我会根据你们的情况，带你去看适合一家人生活的房子。", "tags": "realestatetiktok, sgrealestate, sgproperty, housetour, hometour", "bait": false, "type": "Video", "likes": 150, "comments": 22, "er": 0.78, "followers": 21982, "date": "2026-11-05", "url": "https://www.instagram.com/p/DfWsLeUPmle/", "video": true, "ratio": 0, "score": 0.98, "status": "未处理", "x": 0.3}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SUPA = 'https://pmjglkheaxuqcmqgsnnn.supabase.co';
+const ANON = 'sb_publishable_bA2zKk8E3_VSP4gE3SfJlA_VOCSchnY';
+const STATUSES = ["未处理", "拍摄中", "已处理", "跳过"];
+document.getElementById('updated').textContent = '更新于 2026-12-11 11:49 (GMT+8)';
+const PAGE = 48;
+let shown = PAGE;
+let videoOnly = false;
+let curTab = '全部';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const getKey = () => ANON;  // anon key is baked in — safe, can only change status
+const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byRec = {}; DATA.forEach(d => byRec[d.id] = d);
+const TRENDS = [["realestatetiktok", 3], ["sgrealestate", 3], ["sgproperty", 3], ["housetour", 3], ["hometour", 3]];
+DATA.forEach(d => {
+  d.days = d.date ? Math.max(0, Math.floor((Date.now() - new Date(d.date + 'T00:00:00')) / 864e5)) : null;
+  d.horse = d.followers > 0 && d.followers < 50000 && ((d.x || 0) >= 2 || d.score >= 10);
+});
+const PRESETS = [
+  { k: 'px', icon: 'trend', label: '真爆款 ×2+', f: d => (d.x || 0) >= 2 },
+  { k: 'pn', icon: 'star', label: '近7天', f: d => d.days !== null && d.days <= 7 },
+  { k: 'ph', icon: 'zap', label: '黑马', f: d => d.horse },
+  { k: 'pb', icon: 'magnet', label: '引流帖', f: d => d.bait },
+];
+const presetOn = {};
+
+function toast(msg, ok) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  t.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// filters
+const comps = [...new Set(DATA.map(d => d.competitor))].sort();
+comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+[...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
+
+function matchQ(d) {
+  const q = ($('fSearch').value || '').trim().toLowerCase();
+  return !q || (d.caption + ' ' + (d.tags || '') + ' ' + (d.transcript || '') + ' ' + (d.brk || '') + ' ' + d.competitor).toLowerCase().includes(q);
+}
+
+function basePool() {
+  const t = $('fTracker').value, c = $('fComp').value;
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+    && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
+}
+
+function filtered() {
+  const s = $('fSort').value;
+  let arr = basePool().filter(d => curTab === '全部' || d.status === curTab);
+  const key = { score:'score', er:'er', comments:'comments', likes:'likes', x:'x' }[s];
+  if (s === 'date') arr.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else arr.sort((a,b) => (b[key]||0) - (a[key]||0));
+  return arr;
+}
+
+let dragRec = null;
+
+function renderTabs() {
+  const pool = basePool();
+  const counts = { '全部': pool.length };
+  STATUSES.forEach(s => counts[s] = pool.filter(d => d.status === s).length);
+  $('tabs').innerHTML = '';
+  ['全部', ...STATUSES].forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (curTab === name ? ' on' : '') + (name !== '全部' ? ' droppable' : '');
+    el.innerHTML = esc(name) + ' <span class="cnt">' + counts[name] + '</span>';
+    el.onclick = () => { curTab = name; shown = PAGE; render(); };
+    if (name !== '全部') {
+      el.ondragover = e => { if (dragRec) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('over');
+        const d = byRec[dragRec]; dragRec = null;
+        if (d && d.status !== name) setStatus(d, name);
+      };
+    }
+    $('tabs').appendChild(el);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, pid = el.dataset.pid;
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
+        el.appendChild(f);
+      }
+      io.unobserve(el);
+    }
+  });
+}, { rootMargin: '400px' });
+
+async function setStatus(d, val) {
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?post_id=eq.' + encodeURIComponent(d.id), {
+      method: 'PATCH',
+      headers: { 'apikey': ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: val })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d.status = val;
+    cacheStatus(d.id, val);
+    toast('✓ @' + d.competitor + ' 已移到「' + val + '」', true);
+  } catch (e) {
+    toast('更新失败: ' + e.message + (String(e.message).includes('401') || String(e.message).includes('403') ? ' — 密钥无效?' : ''), false);
+  }
+  render();
+}
+
+function card(d, idx) {
+  const el = document.createElement('div');
+  el.className = 'card' + ((d.x || 0) >= 2 ? ' outlier' : '');
+  el.style.animationDelay = Math.min(idx % PAGE, 14) * 30 + 'ms';
+  el.draggable = true;
+  el.ondragstart = e => {
+    dragRec = d.id;
+    e.dataTransfer.effectAllowed = 'move';
+    el.classList.add('lifting');
+    document.body.classList.add('dragging');
+  };
+  el.ondragend = () => {
+    el.classList.remove('lifting');
+    document.body.classList.remove('dragging');
+    dragRec = null;
+  };
+  const typeIcon = d.video ? 'video' : (d.type === 'Carousel' ? 'layers' : 'image');
+  const days = d.days, horse = d.horse;
+  const ago = days === null ? '' : (days === 0 ? '今天' : days + '天前');
+  const lines = (d.caption || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const hook = lines[0] || '';
+  const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
+  el.innerHTML = `
+    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="meta">
+      <div class="row1">
+        <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
+        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <span class="badge">${d.type || '-'}</span>
+        ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
+        ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
+        ${d.bait ? '<span class="badge bbait" title="「留言XX」引流打法 — 评论被引流放大,漏斗设计值得学">' + I('magnet') + '引流</span>' : ''}
+        <span class="date" title="${d.date || ''}">${ago}</span>
+      </div>
+      <div class="nums">
+        <span class="num hot" title="Viral Score">${I('flame')}<b>${d.score}</b></span>
+        ${(d.x || 0) >= 2 ? '<span class="num x" title="是自家平均热度的多少倍">' + I('trend') + '<b>×' + d.x + '</b></span>' : ''}
+        <span class="num er" title="Engagement Rate">${I('pct')}<b>${d.er}%</b></span>
+        <span class="num" title="Likes">${I('heart')}<b>${d.likes > 0 ? fmt(d.likes) : '隐藏'}</b></span>
+        <span class="num" title="Comments">${I('msg')}<b>${fmt(d.comments)}</b></span>
+        <span class="num" title="Followers">${I('users')}<b>${fmt(d.followers)}</b></span>
+      </div>
+      <div class="cap" onclick="this.classList.toggle('open')"></div>
+      ${d.brk ? '<div class="ai" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      ${d.my ? '<div class="mine" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      <div class="srow"><label>状态</label><select class="status btn s${d.status}"></select>
+        <button class="abtn copy" title="复制完整文案">${I('copy')}文案</button>
+        ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
+        ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
+        <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+    </div>`;
+  const capEl = el.querySelector('.cap');
+  const restTxt = lines.slice(1).join('\n');
+  capEl.innerHTML = hook ? '<b>' + esc(hook) + '</b>' + (restTxt ? '<br>' + esc(restTxt).replace(/\n/g, '<br>') : '') : '';
+  const aiEl = el.querySelector('.ai');
+  if (aiEl) aiEl.innerHTML = '<b>💡 AI 拆解</b><br>' + esc(d.brk).split(String.fromCharCode(10)).join('<br>');
+  const myEl = el.querySelector('.mine');
+  if (myEl) myEl.innerHTML = '<b>🎬 我的版本(可直接拍)</b><br>' + esc(d.my).split(String.fromCharCode(10)).join('<br>');
+  const sel = el.querySelector('.status');
+  STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = d.status;
+  sel.onchange = () => setStatus(d, sel.value);
+  el.querySelector('.copy').onclick = () =>
+    navigator.clipboard.writeText(d.caption || '').then(() => toast('✓ 文案已复制', true));
+  const micBtn = el.querySelector('.mic');
+  if (micBtn) micBtn.onclick = () =>
+    navigator.clipboard.writeText(tr).then(() => toast('✓ 口播稿已复制', true));
+  const mineBtn = el.querySelector('.minec');
+  if (mineBtn) mineBtn.onclick = () =>
+    navigator.clipboard.writeText(d.my).then(() => toast('✓ 我的改写稿已复制', true));
+  el.querySelector('.brief').onclick = () => {
+    const NL = String.fromCharCode(10);
+    const parts = ['🎬 爆款参考 @' + d.competitor + ((d.x || 0) >= 2 ? '(自家平均 ×' + d.x + ')' : ''),
+      '📊 🔥' + d.score + ' | ER ' + d.er + '% | ❤️ ' + (d.likes > 0 ? fmt(d.likes) : '隐藏') +
+      ' | 💬 ' + fmt(d.comments) + ' | 👥 ' + fmt(d.followers) + (ago ? ' | ' + ago : ''),
+      '🔗 ' + d.url, '✍️ Hook: ' + hook];
+    if (d.brk) parts.push('——— AI 拆解 ———', d.brk);
+    if (d.my) parts.push('——— 我的版本(可直接拍)———', d.my);
+    if (tr) parts.push('——— 竞对原口播稿 ———', tr);
+    parts.push('——— 完整文案 ———', d.caption || '');
+    navigator.clipboard.writeText(parts.join(NL)).then(() => toast('✓ Brief 已复制,可直接发给拍摄/剪辑', true));
+  };
+  io.observe(el.querySelector('.embed'));
+  return el;
+}
+
+function render() {
+  renderTabs();
+  const arr = filtered();
+  const grid = $('grid'); grid.innerHTML = '';
+  arr.slice(0, shown).forEach((d, i) => grid.appendChild(card(d, i)));
+  $('empty').style.display = arr.length ? 'none' : '';
+  $('moreWrap').style.display = arr.length > shown ? '' : 'none';
+}
+
+
+function applyStatusCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    Object.keys(c).forEach(rid => { const d = byRec[rid]; if (d) d.status = c[rid]; });
+  } catch (e) {}
+}
+
+function cacheStatus(rid, val) {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    c[rid] = val; localStorage.setItem('st_cache', JSON.stringify(c));
+  } catch (e) {}
+}
+
+// live status refresh (so weekly-baked page shows current statuses)
+async function refreshStatuses() {
+  applyStatusCache(); render();  // last-known statuses first
+  if (Date.now() - (+localStorage.getItem('st_ts') || 0) < 600000) return;  // 10-min throttle
+  localStorage.setItem('st_ts', String(Date.now()));
+  const fresh = {};
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?select=post_id,status', { headers: { 'apikey': ANON } });
+    if (!r.ok) return;
+    (await r.json()).forEach(row => {
+      const d = byRec[row.post_id];
+      if (d) d.status = row.status || '未处理';
+      if (row.status && row.status !== '未处理') fresh[row.post_id] = row.status;
+    });
+    localStorage.setItem('st_cache', JSON.stringify(fresh));
+    render();
+  } catch (e) {}
+}
+
+['fTracker','fComp','fSort'].forEach(id => $(id).onchange = () => { shown = PAGE; render(); });
+$('fSearch').oninput = () => { shown = PAGE; render(); };
+$('fVideo').onclick = () => { videoOnly = !videoOnly; $('fVideo').classList.toggle('on', videoOnly); shown = PAGE; render(); };
+$('moreBtn').onclick = () => { shown += PAGE; render(); };
+
+// preset quick filters
+$('presets').innerHTML = '<span class="lbl">快筛</span>';
+PRESETS.forEach(p => {
+  const c = document.createElement('span'); c.className = 'chip2';
+  c.innerHTML = I(p.icon) + esc(p.label);
+  c.onclick = () => { presetOn[p.k] = !presetOn[p.k]; c.classList.toggle('on', presetOn[p.k]); shown = PAGE; render(); };
+  $('presets').appendChild(c);
+});
+
+// trending hashtags among outlier posts
+if (TRENDS.length) {
+  $('trends').innerHTML = '<span class="lbl">爆款热词</span>';
+  TRENDS.forEach(([tag, n]) => {
+    const c = document.createElement('span'); c.className = 'chip2';
+    c.textContent = '#' + tag + ' ' + n;
+    c.onclick = () => { $('fSearch').value = $('fSearch').value === tag ? '' : tag; shown = PAGE; render(); };
+    $('trends').appendChild(c);
+  });
+} else { $('trends').style.display = 'none'; }
+
+render();
+refreshStatuses();
+</script>
+<script>
+(function () {
+  var bs = document.querySelectorAll('.theme button');
+  function mark() { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === vrTheme.get())); }); }
+  bs.forEach(function (b) { b.addEventListener('click', function () { vrTheme.set(b.getAttribute('data-t')); }); });
+  document.addEventListener('themechange', mark);
+  mark();
+})();
+</script>
+</body>
+</html>
